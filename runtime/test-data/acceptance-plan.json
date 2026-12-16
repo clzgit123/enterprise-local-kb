@@ -1,0 +1,49 @@
+{
+  "documents": [
+    {
+      "key": "xugu",
+      "file": "xugu-travel-policy.md",
+      "expected_terms": ["实验室管理委员会", "八百元", "三千"]
+    },
+    {
+      "key": "qinglan",
+      "file": "qinglan-device-guide.md",
+      "expected_terms": ["E-107", "停止测量", "周遥"]
+    }
+  ],
+  "retrieval": [
+    {
+      "name": "exact_alert",
+      "query": "青岚三号出现 E-107 报警时应当立即采取哪些措施？",
+      "source_key": "qinglan",
+      "mode": "hybrid",
+      "expected_any": ["停止测量", "保存当前数据", "周遥"]
+    },
+    {
+      "name": "semantic_alert",
+      "query": "仪器发出异常警报时应当如何处置？",
+      "source_key": "qinglan",
+      "mode": "vector",
+      "expected_any": ["停止测量", "保存当前数据", "周遥"]
+    },
+    {
+      "name": "keyword_alert_only",
+      "query": "青岚三号出现 E-107 报警时应当立即采取哪些措施？",
+      "source_key": "qinglan",
+      "mode": "keyword",
+      "expected_any": ["停止测量", "保存当前数据", "周遥"]
+    },
+    {
+      "name": "procurement_approval",
+      "query": "单笔超过五千元人民币的采购需要谁批准？",
+      "source_key": "xugu",
+      "mode": "hybrid",
+      "expected_any": ["实验室管理委员会"]
+    }
+  ],
+  "chat": {
+    "query": "根据《青岚设备使用须知》，青岚三号出现 E-107 报警时应立即采取哪些措施？",
+    "expected_any": ["停止测量", "保存当前数据", "周遥"],
+    "forbidden_any": ["<think>", "</think>", "维修记录", "应急联系人", "参考文档中提到的"]
+  }
+}

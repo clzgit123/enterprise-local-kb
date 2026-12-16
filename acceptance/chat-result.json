@@ -1,0 +1,24 @@
+{
+    "ok":  true,
+    "complete_event":  true,
+    "error_event":  "",
+    "event_count":  86,
+    "answer_length":  121,
+    "expected_terms_matched":  [
+                                   "停止测量",
+                                   "保存当前数据",
+                                   "周遥"
+                               ],
+    "forbidden_terms_matched":  [
+
+                                ],
+    "reference_count":  4,
+    "references":  [
+                       {
+                           "knowledge_id":  null,
+                           "knowledge_title":  null
+                       }
+                   ],
+    "answer":  "根据《青岚设备使用须知》中的第二条操作要求，当青岚三号分析仪出现 E-107 报警时，应立即采取以下措施：\n\n1. 停止测量。\n2. 保存当前数据。\n3. 通知设备管理员周遥（演示角色）。\n\n这些措施确保了数据的安全并避免了可能的进一步问题。",
+    "checked_at":  "2026-12-16T22:29:24.1484680+08:00"
+}

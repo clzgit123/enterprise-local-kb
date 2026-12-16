@@ -1,0 +1,71 @@
+{
+    "checked_at":  "2026-12-16T22:29:24.1534830+08:00",
+    "api_health":  "ok",
+    "web_http_status":  200,
+    "kb_id":  "4f9d4937-b5f7-4f07-a7a9-f6ff3181da17",
+    "tenant_id":  10000,
+    "documents_parsed":  [
+                             "xugu-travel-policy.md",
+                             "qinglan-device-guide.md"
+                         ],
+    "retrieval_checks":  [
+                             {
+                                 "name":  "exact_alert",
+                                 "mode":  "hybrid",
+                                 "ok":  true,
+                                 "target_document_returned":  true,
+                                 "result_count":  4,
+                                 "expected_terms_matched":  [
+                                                                "停止测量",
+                                                                "保存当前数据",
+                                                                "周遥"
+                                                            ]
+                             },
+                             {
+                                 "name":  "semantic_alert",
+                                 "mode":  "vector",
+                                 "ok":  true,
+                                 "target_document_returned":  true,
+                                 "result_count":  4,
+                                 "expected_terms_matched":  [
+                                                                "停止测量",
+                                                                "保存当前数据",
+                                                                "周遥"
+                                                            ]
+                             },
+                             {
+                                 "name":  "keyword_alert_only",
+                                 "mode":  "keyword",
+                                 "ok":  true,
+                                 "target_document_returned":  true,
+                                 "result_count":  4,
+                                 "expected_terms_matched":  [
+                                                                "停止测量",
+                                                                "保存当前数据",
+                                                                "周遥"
+                                                            ]
+                             },
+                             {
+                                 "name":  "procurement_approval",
+                                 "mode":  "hybrid",
+                                 "ok":  true,
+                                 "target_document_returned":  true,
+                                 "result_count":  4,
+                                 "expected_terms_matched":  [
+                                                                "实验室管理委员会"
+                                                            ]
+                             }
+                         ],
+    "chat_ok":  true,
+    "chat_complete_event":  true,
+    "chat_answer_length":  121,
+    "chat_expected_terms_matched":  [
+                                        "停止测量",
+                                        "保存当前数据",
+                                        "周遥"
+                                    ],
+    "chat_forbidden_terms_matched":  [
+
+                                     ],
+    "chat_reference_count":  1
+}

@@ -1,0 +1,10 @@
+services:
+  frontend:
+    # Only accept connections from this Windows machine.
+    ports: !override
+      - "127.0.0.1:8080:80"
+  app:
+    # Only expose the API to this Windows machine.
+    ports: !override
+      - "127.0.0.1:8081:8080"
+
