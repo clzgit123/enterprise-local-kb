@@ -17,21 +17,26 @@
   function esc(text) {
     return String(text).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   }
-  function formatAnswer(text) {
-    // Escape first; only whitelisted cosmetic Markdown and citations are added.
+  function sourceHref(source, chunkId) {
+    if (!source) return "";
+    const knowledgeId = String(source.knowledge_id || "");
+    const chunk = String(chunkId || source.chunk_id || "");
+    if (!knowledgeId || !chunk) return "";
+    const query = new URLSearchParams({knowledge_id: knowledgeId, chunk_id: chunk});
+    return "/document?" + query.toString();
+  }
+  function formatAnswer(text, sources) {
+    // Escape first; only whitelisted cosmetic Markdown and safe links are added.
     let html = esc(text);
     html = html.replace(/\*\*([^*]{1,80})\*\*/g, "<strong>$1</strong>");
     html = html.replace(/^#{1,4}\s+(.+)$/gm, "<strong>$1</strong>");
-    html = html.replace(/\[(\d{1,2})\]/g, '<button type="button" class="inline-citation" data-cite="$1" title="查看出处 $1">[$1]</button>');
+    const byNumber = new Map((sources || []).map(source => [String(source.id), source]));
+    html = html.replace(/\[(\d{1,2})\]/g, (match, number) => {
+      const href = sourceHref(byNumber.get(number));
+      if (!href) return `<span class="citation-missing" title="此编号没有可核验的来源">[${number}]</span>`;
+      return `<a class="inline-citation" data-cite="${number}" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="打开原文并高亮出处 ${number}" aria-label="打开来源 ${number} 的原文并高亮对应片段">[${number}]</a>`;
+    });
     return html;
-  }
-  function revealSource(n) {
-    const el = document.getElementById("source-" + n);
-    if (!el) return;
-    el.open = true;
-    el.scrollIntoView({behavior: "smooth", block: "center"});
-    el.classList.remove("flash");
-    window.setTimeout(() => el.classList.remove("flash"), 1200);
   }
   function showLoading() {
     empty.hidden = true; result.hidden = true; errorBox.hidden = true; loading.hidden = false;
@@ -46,28 +51,52 @@
     loading.hidden = true; errorBox.hidden = true; empty.hidden = true; result.hidden = false;
     lastAnswer = data.answer || "";
     const body = $("#answer-body");
-    body.innerHTML = formatAnswer(lastAnswer);
-    body.querySelectorAll(".inline-citation").forEach(btn => btn.addEventListener("click", () => revealSource(btn.dataset.cite)));
+    const sources = Array.isArray(data.sources) ? data.sources : [];
+    body.innerHTML = formatAnswer(lastAnswer, sources);
     const warnings = $("#warnings");
     if (data.warnings && data.warnings.length) { warnings.hidden = false; warnings.textContent = data.warnings.join(" "); }
     else warnings.hidden = true;
-    const sources = Array.isArray(data.sources) ? data.sources : [];
     const list = $("#sources");
     list.innerHTML = "";
     $("#sources-head").hidden = sources.length === 0;
     $("#sources-count").textContent = sources.length ? `${sources.length} 条资料片段` : "";
-    sources.forEach(s => {
-      const details = document.createElement("details");
-      details.className = "source"; details.id = "source-" + s.id;
-      const summary = document.createElement("summary");
-      summary.innerHTML = `<span class="source-num">[${esc(s.id)}]</span><span class="source-title">${esc(s.title)}</span><span class="source-score">匹配 ${Math.round(Number(s.score) * 100)}%</span>`;
+    sources.forEach((s, index) => {
+      const article = document.createElement("article");
+      article.className = "source"; article.id = "source-" + s.id;
+      const head = document.createElement("div");
+      head.className = "source-head";
+      const href = sourceHref(s);
+      const opener = document.createElement(href ? "a" : "div");
+      opener.className = "source-open" + (href ? "" : " source-open-disabled");
+      if (href) {
+        opener.href = href;
+        opener.target = "_blank";
+        opener.rel = "noopener noreferrer";
+        opener.title = "在新标签页打开原文，并定位、高亮这条引用片段";
+      }
+      opener.innerHTML = `<span class="source-num">[${esc(s.id)}]</span><span class="source-title">${esc(s.title)}</span><span class="source-score">匹配 ${Math.round(Number(s.score) * 100)}%</span><span class="source-open-hint" aria-hidden="true">原文 ↗</span>`;
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "source-toggle";
+      const excerptId = "source-excerpt-" + (Number.isFinite(Number(s.id)) ? Number(s.id) : index);
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-controls", excerptId);
+      toggle.innerHTML = '<span>摘录</span><span class="source-toggle-sign" aria-hidden="true">+</span>';
       const excerpt = document.createElement("div");
-      excerpt.className = "source-excerpt"; excerpt.textContent = s.excerpt || "";
-      details.append(summary, excerpt); list.append(details);
+      excerpt.className = "source-excerpt"; excerpt.id = excerptId; excerpt.hidden = true;
+      excerpt.textContent = s.excerpt || "";
+      toggle.addEventListener("click", () => {
+        const show = excerpt.hidden;
+        excerpt.hidden = !show;
+        toggle.setAttribute("aria-expanded", String(show));
+        toggle.querySelector(".source-toggle-sign").textContent = show ? "−" : "+";
+      });
+      head.append(opener, toggle);
+      article.append(head, excerpt); list.append(article);
     });
     const elapsed = ((Number(data.elapsed_ms) || 0) / 1000).toFixed(1);
     const refused = data.grounded_refusal || sources.length === 0;
-    $("#answer-foot").innerHTML = `<span>${refused ? "未找到足够的回答依据 · 不做无依据猜测" : "结论已标注出处 · 点击文内编号可定位原文"}</span><span>耗时 ${esc(elapsed)} 秒 · ${esc(data.model || "本地模型")}</span>`;
+    $("#answer-foot").innerHTML = `<span>${refused ? "未找到足够的回答依据 · 不做无依据猜测" : "点击文内编号或参考来源，打开原文并定位高亮"}</span><span>耗时 ${esc(elapsed)} 秒 · ${esc(data.model || "本地模型")}</span>`;
     meta.textContent = refused ? "资料边界" : "已回答 · 可核验";
     send.disabled = false; busy = false;
   }

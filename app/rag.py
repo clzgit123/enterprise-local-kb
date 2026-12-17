@@ -495,6 +495,10 @@ def answer_question(question: str, *, settings: Settings | None = None) -> dict[
             "title": evidence[number - 1]["title"],
             "score": evidence[number - 1]["score"],
             "excerpt": _excerpt(evidence[number - 1]["content"]),
+            # Opaque identifiers used by the browser only to request the
+            # original-document preview/highlight.  They are not secrets.
+            "knowledge_id": evidence[number - 1]["knowledge_id"],
+            "chunk_id": evidence[number - 1]["chunk_id"],
         }
         for number in cited
     ]

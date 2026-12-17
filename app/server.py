@@ -12,11 +12,14 @@ import sys
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import document_preview  # type: ignore  # noqa: E402
     import rag  # type: ignore  # noqa: E402
 else:
+    from . import document_preview  # type: ignore # noqa: E402
     from . import rag  # type: ignore # noqa: E402
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
@@ -51,18 +54,45 @@ class Handler(BaseHTTPRequestHandler):
         self._send_bytes(status, data, "application/json; charset=utf-8")
 
     def do_GET(self) -> None:  # noqa: N802
-        path = self.path.split("?", 1)[0]
+        parsed_url = urlsplit(self.path)
+        path = parsed_url.path
         if path == "/api/health":
             try:
                 self._json(200, rag.health())
             except rag.RagError as exc:
                 self._json(503, {"ok": False, "error": str(exc)})
             return
+        if path == "/api/document":
+            query = parse_qs(parsed_url.query, keep_blank_values=True)
+            knowledge_id = (query.get("knowledge_id") or [""])[0]
+            chunk_id = (query.get("chunk_id") or [""])[0]
+            try:
+                result = document_preview.fetch_preview(knowledge_id, chunk_id)
+                self._json(200, result)
+            except document_preview.PreviewError as exc:
+                message = str(exc)
+                if "格式" in message:
+                    status = 400
+                elif "不在当前" in message:
+                    status = 403
+                elif "未找到" in message:
+                    status = 404
+                else:
+                    status = 502
+                self._json(status, {"success": False, "error": message})
+            except Exception:  # noqa: BLE001
+                sys.stderr.write("[web] unexpected error handling /api/document\n")
+                self._json(500, {"success": False, "error": "原文预览处理失败，请稍后重试。"})
+            return
         static_map = {
             "/": "index.html",
             "/index.html": "index.html",
             "/assets/app.js": "app.js",
             "/assets/style.css": "style.css",
+            "/document": "viewer.html",
+            "/document/": "viewer.html",
+            "/assets/viewer.js": "viewer.js",
+            "/assets/viewer.css": "viewer.css",
             "/favicon.svg": "favicon.svg",
         }
         filename = static_map.get(path)

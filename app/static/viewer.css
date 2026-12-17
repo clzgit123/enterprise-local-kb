@@ -1,0 +1,124 @@
+:root{
+  --ink:#17312f;--muted:#627775;--paper:#f7f3ea;--card:#fffdf8;--line:#dddacd;
+  --teal:#0f5d55;--deep:#143e39;--gold:#d6a548;--gold-soft:#fbf1d9;--red:#a44736;
+  --focus:#ffe8a6;--focus-edge:#bd8a2e;--shadow:0 18px 50px rgba(32,54,49,.08)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC","Noto Sans SC",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;background-image:radial-gradient(rgba(23,49,47,.05) .75px,transparent .75px),radial-gradient(ellipse at 78% 0%,rgba(214,165,72,.12),transparent 42%);background-size:16px 16px,100% 100%}
+a{color:inherit}
+.skip-link{position:fixed;left:16px;top:-60px;z-index:20;background:var(--deep);color:#fff;padding:8px 14px;border-radius:7px;text-decoration:none}
+.skip-link:focus{top:12px}
+.reader-topbar{min-height:76px;padding:0 5.2vw;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid rgba(23,49,47,.1);background:rgba(247,243,234,.91);backdrop-filter:blur(10px);position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:38px;height:38px;border-radius:11px 11px 11px 3px;display:grid;place-items:center;background:var(--deep);color:#fff6e1;font-weight:700;font-family:Georgia,"Songti SC",serif;font-size:21px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.brand-name{font-weight:700;letter-spacing:.05em;font-size:16px}
+.brand-name span{color:var(--gold);padding:0 3px}
+.brand-sub{font-size:10px;color:var(--muted);letter-spacing:.19em;margin-top:-2px}
+.reader-back{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,253,248,.72);text-decoration:none;color:#4b665f;font-size:12px;transition:.18s}
+.reader-back:hover{background:#fffdf8;border-color:#b8c8bd;color:var(--deep)}
+.reader-shell{width:min(1120px,92vw);margin:0 auto}
+.reader-intro{padding:40px 0 22px}
+.eyebrow{font-size:10px;letter-spacing:.23em;font-weight:700;color:var(--teal);display:flex;align-items:center;gap:9px}
+.eyebrow span{color:#9b7432}
+.eyebrow i{display:block;width:23px;height:1px;background:var(--gold)}
+.reader-title-row{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin:10px 0 7px}
+.reader-title-row h1{font-family:Georgia,"STSong","Songti SC","SimSun",serif;font-size:clamp(28px,3.4vw,43px);line-height:1.3;letter-spacing:.025em;margin:0;font-weight:600;overflow-wrap:anywhere}
+.type-badge{display:inline-flex;align-items:center;padding:4px 9px;border-radius:6px;border:1px solid #c6dccf;background:#eaf4ee;color:#246556;font:11px "Consolas",monospace;letter-spacing:.04em;flex:none}
+.reader-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:11px;color:#77867c}
+.reader-meta i,.reader-footer i{display:inline-block;width:3px;height:3px;border-radius:50%;background:#b9b8a7;margin:0 1px;vertical-align:middle}
+.focus-banner{margin-top:20px;display:flex;gap:15px;align-items:flex-start;background:linear-gradient(115deg,#fff8e6,#fdfcf6 66%,#f0f7f1);border:1px solid #e6d3a7;border-left:4px solid var(--gold);border-radius:0 14px 14px 0;padding:17px 20px;box-shadow:0 9px 28px rgba(112,86,32,.06)}
+.focus-mark{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#fff2ce;color:#9a6c25;border:1px solid #e6cd90;font:18px "Consolas",monospace}
+.focus-copy{min-width:0}
+.focus-copy strong{display:block;font-size:14px;letter-spacing:.025em;color:#264d46;margin-bottom:3px}
+.focus-copy p{margin:0;color:#826938;font-size:11px}
+.focus-copy blockquote{margin:9px 0 0;padding:8px 11px;border-left:2px solid #dfca99;background:rgba(255,255,255,.5);border-radius:0 6px 6px 0;color:#5d6e64;font-size:12px;line-height:1.85;overflow-wrap:anywhere}
+.reader-note{margin:13px 0 0;padding:9px 12px;border-radius:8px;background:#fff4db;color:#765b27;font-size:11px}
+.reader-loading{display:flex;align-items:center;gap:16px;color:var(--teal);padding:25px 2px 8px}
+.reader-loading strong{display:block;font-size:13px}
+.reader-loading small{display:block;color:#87938a;font-size:11px;margin-top:3px}
+.loading-orbit{display:flex;gap:4px;width:46px;height:46px;border-radius:50%;align-items:center;justify-content:center;background:#eaf4ee;flex:none}
+.loading-orbit span{display:block;width:5px;height:5px;border-radius:50%;background:#4c9484;animation:readerBounce 1s infinite ease-in-out}
+.loading-orbit span:nth-child(2){animation-delay:.15s}.loading-orbit span:nth-child(3){animation-delay:.3s}
+@keyframes readerBounce{0%,80%,100%{transform:translateY(0);opacity:.45}40%{transform:translateY(-5px);opacity:1}}
+.reader-error{display:flex;gap:15px;align-items:flex-start;margin-top:22px;padding:19px 21px;background:#fdf0eb;border:1px solid #eccbc0;border-left:4px solid var(--red);border-radius:0 12px 12px 0}
+.reader-error-mark{width:30px;height:30px;flex:none;border-radius:50%;background:#f7dace;color:#8d3e2d;display:grid;place-items:center;font-weight:700}
+.reader-error h2{font-size:15px;margin:0 0 3px;color:#77392c}
+.reader-error p{margin:0 0 9px;color:#845447;font-size:13px}
+.reader-error a{color:#7a382b;font-size:12px;font-weight:600}
+.document-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:32px}
+.document-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 24px;border-bottom:1px solid #e8e3d7;background:#fbf9f3;color:#8a9489;font-size:11px}
+.toolbar-label{display:inline-flex;align-items:center;gap:7px;color:#45635c;font-size:11px;font-weight:700;letter-spacing:.12em}
+.toolbar-label i{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.document-view{padding:30px 32px 40px;overflow:hidden;scroll-margin-top:20px}
+.document-view:focus{outline:none}
+
+/* Original text and Markdown */
+.doc-text{max-width:880px;margin:0 auto;font-family:Georgia,"STSong","Songti SC","SimSun",serif;font-size:17px;line-height:2.05;color:#223d3a}
+.text-line{margin:0;padding:4px 11px;border-radius:5px;white-space:pre-wrap;overflow-wrap:anywhere;scroll-margin:130px 0}
+.text-space{height:10px}
+.text-line.is-heading{font-family:Georgia,"STSong","Songti SC","STHeiti","Microsoft YaHei",serif;font-weight:700;color:#153f39;line-height:1.6;margin-top:12px;margin-bottom:5px}
+.text-line.is-heading.level-1{font-size:27px;letter-spacing:.02em}
+.text-line.is-heading.level-2{font-size:21px}
+.text-line.is-heading.level-3{font-size:18px}
+.text-line.is-heading.level-4,.text-line.is-heading.level-5,.text-line.is-heading.level-6{font-size:16px}
+.text-line strong{font-weight:700;color:#143d36}
+.text-line code,.doc-paragraph code{font-family:"Consolas","Microsoft YaHei",monospace;font-size:.88em;background:#f1eee4;border-radius:4px;padding:1px 4px}
+
+/* DOCX */
+.doc-paragraph{max-width:900px;margin:0 auto 13px;padding:4px 11px;border-radius:5px;font-family:Georgia,"STSong","Songti SC","SimSun",serif;font-size:16.5px;line-height:2.05;white-space:pre-wrap;overflow-wrap:anywhere;scroll-margin:130px 0}
+.doc-paragraph.doc-heading{font-family:"Microsoft YaHei UI","PingFang SC","Noto Sans SC",sans-serif;color:#143f38;font-weight:700;line-height:1.65}
+.doc-paragraph.heading-1{font-size:26px;margin-top:8px;margin-bottom:15px;color:#143b35}
+.doc-paragraph.heading-2{font-size:21px;margin-top:23px;margin-bottom:11px}
+.doc-paragraph.heading-3{font-size:18px;margin-top:17px;margin-bottom:8px}
+.doc-paragraph.heading-4,.doc-paragraph.heading-5,.doc-paragraph.heading-6{font-size:16px;margin-top:14px}
+.doc-paragraph strong{font-weight:700;color:#123e36}
+.table-scroll{max-width:100%;overflow-x:auto;margin:18px auto 24px;border:1px solid #dbd8c8;border-radius:9px;background:#fffefa}
+.doc-table{width:100%;min-width:570px;border-collapse:collapse;font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-size:13px;line-height:1.75}
+.doc-table th,.doc-table td{padding:11px 13px;text-align:left;vertical-align:top;border-right:1px solid #e5e1d4;border-bottom:1px solid #e5e1d4;overflow-wrap:anywhere;white-space:pre-wrap}
+.doc-table tr th:last-child,.doc-table tr td:last-child{border-right:0}
+.doc-table tr:last-child td{border-bottom:0}
+.doc-table th{font-weight:700;color:#1c4f45;background:#eef5ef}
+.doc-table td{color:#3f534d;background:#fffefa}
+.doc-table tr.is-focus th,.doc-table tr.is-focus td{background:var(--focus);color:#463b21}
+.doc-table tr.is-focus th:first-child,.doc-table tr.is-focus td:first-child{box-shadow:inset 3px 0 0 var(--focus-edge)}
+
+/* PDF: readable paginated text, not a claim to be a pixel-identical scan */
+.pdf-pages{display:grid;gap:22px;justify-items:center}
+.pdf-page{width:min(820px,100%);background:#fff;border:1px solid #dcd9cc;box-shadow:0 8px 25px rgba(33,47,42,.075);border-radius:3px;overflow:hidden;scroll-margin:145px 0}
+.pdf-page-head{display:flex;justify-content:space-between;align-items:center;padding:9px 28px;background:#f7f4eb;border-bottom:1px solid #e6e0d1;color:#7e877b;font-size:10px;letter-spacing:.07em}
+.pdf-paper{padding:30px 42px 37px;font-family:Georgia,"STSong","Songti SC","SimSun",serif;font-size:16px;line-height:1.95;color:#213531}
+.pdf-line{margin:0;padding:3px 7px;border-radius:3px;white-space:pre-wrap;overflow-wrap:anywhere;transition:background .2s}
+.pdf-line.is-focus{background:#ffedb8;color:#2f392d;box-shadow:inset 3px 0 0 var(--focus-edge)}
+.pdf-line strong{font-weight:700}
+
+/* XLSX */
+.sheet-section + .sheet-section{margin-top:37px;padding-top:7px;border-top:1px solid #ece7db}
+.sheet-heading{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:0 0 11px}
+.sheet-heading h2{font-family:Georgia,"STSong","Songti SC","SimSun",serif;font-size:21px;letter-spacing:.02em;margin:0;color:#16453c;font-weight:600}
+.sheet-heading small{font-size:10px;color:#8e988c;white-space:nowrap}
+.xlsx-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.75;background:#fffefa}
+.xlsx-table td{padding:9px 11px;border:1px solid #dad8ca;vertical-align:top;min-width:72px;white-space:pre-wrap;overflow-wrap:anywhere;color:#3e544e}
+.xlsx-table td.xlsx-numeric{text-align:right;font-family:"Consolas","Microsoft YaHei",monospace;font-variant-numeric:tabular-nums}
+.xlsx-table td.xlsx-empty{background:#faf8f1}
+.xlsx-table tr.is-focus td{background:#fff0c3;color:#3d341c;box-shadow:inset 0 1px 0 #e1c16f,inset 0 -1px 0 #e1c16f}
+.xlsx-table tr.is-focus td:first-child{box-shadow:inset 3px 0 0 var(--focus-edge),inset 0 1px 0 #e1c16f,inset 0 -1px 0 #e1c16f}
+.xlsx-table tr.is-focus td.xlsx-empty{background:#fff4d6}
+
+/* One calm arrival pulse, then the persistent gold highlight remains. */
+.is-focus.focus-arrival{animation:focusArrival 1.45s ease-out 1}
+@keyframes focusArrival{0%{box-shadow:0 0 0 0 rgba(214,165,72,.55),inset 3px 0 0 var(--focus-edge)}55%{box-shadow:0 0 0 6px rgba(214,165,72,.2),inset 3px 0 0 var(--focus-edge)}100%{box-shadow:0 0 0 0 rgba(214,165,72,0),inset 3px 0 0 var(--focus-edge)}}
+.reader-footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;align-items:center;width:min(1120px,92vw);margin:0 auto;padding:19px 0 25px;border-top:1px solid rgba(23,49,47,.11);color:#8f968d;font-size:10px;letter-spacing:.035em}
+[hidden]{display:none!important}
+@media(max-width:760px){
+  .reader-topbar{min-height:66px;padding:0 5vw}
+  .brand-name{font-size:14px}.brand-sub{font-size:9px}
+  .reader-intro{padding-top:28px}
+  .document-toolbar{padding:12px 17px;flex-wrap:wrap;gap:5px}
+  .document-view{padding:20px 15px 28px}
+  .doc-text{font-size:16px}.text-line.level-1{font-size:23px}.doc-paragraph{font-size:15.5px}
+  .pdf-paper{padding:23px 19px 29px;font-size:15px}.pdf-page-head{padding:8px 17px}
+  .source-open-hint{display:none}
+  .focus-banner{padding:14px 14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
