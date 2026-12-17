@@ -66,8 +66,17 @@ class Handler(BaseHTTPRequestHandler):
             query = parse_qs(parsed_url.query, keep_blank_values=True)
             knowledge_id = (query.get("knowledge_id") or [""])[0]
             chunk_id = (query.get("chunk_id") or [""])[0]
+            claim = (query.get("claim") or [""])[0]
+            question_context = (query.get("question") or [""])[0]
+            surrounding = (query.get("context") or [""])[0]
             try:
-                result = document_preview.fetch_preview(knowledge_id, chunk_id)
+                result = document_preview.fetch_preview(
+                    knowledge_id,
+                    chunk_id,
+                    claim=claim,
+                    question=question_context,
+                    context=surrounding,
+                )
                 self._json(200, result)
             except document_preview.PreviewError as exc:
                 message = str(exc)
@@ -88,6 +97,7 @@ class Handler(BaseHTTPRequestHandler):
             "/": "index.html",
             "/index.html": "index.html",
             "/assets/app.js": "app.js",
+            "/assets/citations.js": "citations.js",
             "/assets/style.css": "style.css",
             "/document": "viewer.html",
             "/document/": "viewer.html",

@@ -31,6 +31,29 @@
     html = html.replace(/`([^`\n]+)`/g, "<code>$1</code>");
     return html;
   }
+  function evidenceMode(view) {
+    return view.evidence_mode === "claim" || view.evidence_mode === "question";
+  }
+  function markedMarkup(text, marks) {
+    // Character offsets always refer to the original displayed plain text.
+    // Escape every slice and add only our own <mark> elements around evidence.
+    const value = String(text == null ? "" : text);
+    const ranges = (Array.isArray(marks) ? marks : [])
+      .filter(pair => Array.isArray(pair) && pair.length === 2)
+      .map(pair => [Math.max(0, Number(pair[0]) || 0), Math.min(value.length, Number(pair[1]) || 0)])
+      .filter(pair => pair[1] > pair[0])
+      .sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    let cursor = 0;
+    let html = "";
+    for (const [start, end] of ranges) {
+      if (end <= cursor) continue;
+      const clippedStart = Math.max(start, cursor);
+      if (clippedStart > cursor) html += esc(value.slice(cursor, clippedStart));
+      html += '<mark class="evidence-mark">' + esc(value.slice(clippedStart, end)) + "</mark>";
+      cursor = end;
+    }
+    return html + esc(value.slice(cursor));
+  }
   function make(tag, className, text) {
     const el = document.createElement(tag);
     if (className) el.className = className;
@@ -48,6 +71,7 @@
 
   function renderText(view) {
     const article = make("article", "doc-text");
+    const fine = evidenceMode(view);
     for (const line of view.lines || []) {
       if (!String(line.text || "").length) {
         article.append(make("div", "text-space", " "));
@@ -59,10 +83,15 @@
         classes.push("is-heading", "level-" + line.level);
         tag = "h" + Math.min(6, Math.max(2, Number(line.level) + 1));
       }
-      if (line.focus) classes.push("is-focus");
+      if (line.focus && !fine) classes.push("is-focus");
       const block = make(tag, classes.join(" "));
       block.dataset.line = String(line.number || "");
-      block.innerHTML = inlineMarkup(line.text);
+      if (fine && Array.isArray(line.marks) && line.marks.length) {
+        block.classList.add("has-evidence");
+        block.innerHTML = markedMarkup(line.text, line.marks);
+      } else {
+        block.innerHTML = inlineMarkup(line.text);
+      }
       article.append(block);
     }
     return article;
@@ -70,16 +99,22 @@
 
   function renderDocx(view) {
     const fragment = document.createDocumentFragment();
+    const fine = evidenceMode(view);
     for (const block of view.blocks || []) {
       if (block.kind === "paragraph") {
         const level = Number(block.level || 0);
         const tag = level ? "h" + Math.min(6, level + 1) : "p";
         const classes = ["doc-paragraph"];
         if (level) classes.push("doc-heading", "heading-" + level);
-        if (block.focus) classes.push("is-focus");
+        if (block.focus && !fine) classes.push("is-focus");
         const paragraph = make(tag, classes.join(" "));
         paragraph.dataset.block = String(block.id || "");
-        paragraph.innerHTML = inlineMarkup(block.text || "");
+        if (fine && Array.isArray(block.marks) && block.marks.length) {
+          paragraph.classList.add("has-evidence");
+          paragraph.innerHTML = markedMarkup(block.text || "", block.marks);
+        } else {
+          paragraph.innerHTML = inlineMarkup(block.text || "");
+        }
         fragment.append(paragraph);
         continue;
       }
@@ -90,11 +125,16 @@
       const body = document.createElement("tbody");
       rows.forEach((row, index) => {
         const tr = document.createElement("tr");
-        if (row.focus) tr.className = "is-focus";
+        if (row.focus && !fine) tr.className = "is-focus";
         const cells = Array.isArray(row.cells) ? row.cells : [];
         cells.forEach(cell => {
           const el = document.createElement(index === 0 ? "th" : "td");
-          el.textContent = cell.text || " ";
+          if (fine && cell.focus && Array.isArray(cell.marks) && cell.marks.length) {
+            el.classList.add("is-evidence");
+            el.innerHTML = markedMarkup(cell.text || " ", cell.marks);
+          } else {
+            el.textContent = cell.text || " ";
+          }
           tr.append(el);
         });
         (index === 0 ? head : body).append(tr);
@@ -111,6 +151,7 @@
   function renderPdf(view) {
     const wrapper = make("div", "pdf-pages");
     const pages = Array.isArray(view.pages) ? view.pages : [];
+    const fine = evidenceMode(view);
     pages.forEach(page => {
       const article = make("article", "pdf-page");
       article.dataset.page = String(page.number);
@@ -118,7 +159,10 @@
       head.append(make("span", "", `原文第 ${page.number} 页`), make("span", "", `共 ${pages.length} 页`));
       const paper = make("div", "pdf-paper");
       for (const line of page.lines || []) {
-        const p = make("p", "pdf-line" + (line.focus ? " is-focus" : ""), line.text);
+        const hasMarks = fine && Array.isArray(line.marks) && line.marks.length;
+        const p = make("p", "pdf-line" + (line.focus && !fine ? " is-focus" : "") + (hasMarks ? " has-evidence" : ""));
+        if (hasMarks) p.innerHTML = markedMarkup(line.text, line.marks);
+        else p.textContent = line.text;
         paper.append(p);
       }
       article.append(head, paper);
@@ -130,6 +174,7 @@
   function renderXlsx(view) {
     const wrapper = make("div", "xlsx-view");
     const sheets = Array.isArray(view.sheets) ? view.sheets : [];
+    const fine = evidenceMode(view);
     for (const sheet of sheets) {
       const section = make("section", "sheet-section");
       const heading = make("div", "sheet-heading");
@@ -144,16 +189,21 @@
       const body = document.createElement("tbody");
       for (const row of sheet.rows || []) {
         const tr = document.createElement("tr");
-        if (row.focus) tr.className = "is-focus";
+        if (row.focus && !fine) tr.className = "is-focus";
         tr.dataset.row = String(row.number);
         for (const cell of row.cells || []) {
           const td = document.createElement("td");
           const text = cell.text == null ? "" : String(cell.text);
-          if (!text) td.className = "xlsx-empty";
-          else if (/^-?[\d,]+(?:\.\d+)?%?$/.test(text.trim())) td.className = "xlsx-numeric";
+          if (!text) td.classList.add("xlsx-empty");
+          else if (/^-?[\d,]+(?:\.\d+)?%?$/.test(text.trim())) td.classList.add("xlsx-numeric");
           if (Number(cell.colspan) > 1) td.colSpan = Number(cell.colspan);
           if (Number(cell.rowspan) > 1) td.rowSpan = Number(cell.rowspan);
-          td.textContent = text || "\u00a0";
+          if (fine && cell.focus && Array.isArray(cell.marks) && cell.marks.length) {
+            td.classList.add("is-evidence");
+            td.innerHTML = markedMarkup(text || "\u00a0", cell.marks);
+          } else {
+            td.textContent = text || "\u00a0";
+          }
           tr.append(td);
         }
         body.append(tr);
@@ -168,7 +218,9 @@
 
   function highlightTarget(view) {
     if (!view.matched) return;
-    const target = viewEl.querySelector(".is-focus");
+    const target = evidenceMode(view)
+      ? viewEl.querySelector(".evidence-mark, .is-evidence, .is-focus")
+      : viewEl.querySelector(".is-focus");
     if (!target) return;
     window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
       target.scrollIntoView({behavior: "smooth", block: "center"});
@@ -184,6 +236,8 @@
     const kind = String(view.kind || "");
     if (!["text", "docx", "pdf", "xlsx"].includes(kind)) throw new Error("原文档格式暂不支持在线定位。");
     const title = doc.title || doc.file_name || "未命名文档";
+    const fine = evidenceMode(view);
+    const matchingMode = String(view.evidence_mode || "");
     titleEl.textContent = title;
     document.title = title + " · 原文定位";
     typeEl.textContent = kind === "text" ? (view.format === "markdown" ? "MARKDOWN" : "TEXT") : kind.toUpperCase();
@@ -194,15 +248,33 @@
     loadingEl.hidden = true;
 
     focusEl.hidden = false;
-    focusTitleEl.textContent = view.matched ? "已定位到引用片段" : "已打开原文 · 未找到精确位置";
-    focusLocationEl.textContent = view.matched
-      ? "已自动滚动并高亮：" + (view.location || "对应原文位置")
-      : "本次没有可匹配的定位信息，下面仍展示完整原文供人工核对。";
-    focusExcerptEl.textContent = chunk.excerpt ? "引用片段：" + chunk.excerpt : "";
+    if (view.matched && matchingMode === "claim") {
+      focusTitleEl.textContent = "已定位到该句话对应的原文证据";
+      focusLocationEl.textContent = "已自动滚动并高亮：" + (view.location || "对应原文词句");
+    } else if (view.matched && matchingMode === "question") {
+      focusTitleEl.textContent = "已按整条问题定位相关原文证据";
+      focusLocationEl.textContent = "已自动滚动并高亮：" + (view.location || "对应原文词句");
+    } else if (view.matched) {
+      focusTitleEl.textContent = "已定位到引用片段";
+      focusLocationEl.textContent = "已自动滚动并高亮：" + (view.location || "对应原文位置");
+    } else {
+      focusTitleEl.textContent = "已打开原文 · 未能精确定位";
+      focusLocationEl.textContent = fine
+        ? "未在原文中可靠匹配到这句话或问题所对应的词句；完整原文仍可人工核对，本页不作猜测性高亮。"
+        : "本次没有可匹配的定位信息，下面仍展示完整原文供人工核对。";
+    }
+    focusExcerptEl.textContent = chunk.excerpt ? "检索返回的来源片段：" + chunk.excerpt : "";
     focusExcerptEl.hidden = !chunk.excerpt;
 
     const notes = [];
-    if (!view.matched) notes.push("提示：WeKnora 没有返回可匹配到原文的定位信息，本页不作猜测性高亮。");
+    if (!view.matched) {
+      notes.push(fine
+        ? "提示：没有找到足以可靠高亮的原文词句或表格单元格，本页不作整段、整行或整页猜测性高亮。"
+        : "提示：WeKnora 没有返回可匹配到原文的定位信息，本页不作猜测性高亮。");
+    }
+    if (matchingMode === "question" && view.matched) {
+      notes.push("说明：本链接来自参考来源卡片，高亮依据整条问题与原文词句的匹配，不等同于某个 [n] 的单句精确出处。");
+    }
     if (Array.isArray(view.page_level_fallback) && view.page_level_fallback.length) {
       notes.push(`该引用在当前解析版本中只能定位到 PDF 第 ${view.page_level_fallback.join("、")} 页，已高亮整页供人工逐行核对。`);
     }
@@ -216,7 +288,9 @@
     else if (kind === "pdf") rendered = renderPdf(view);
     else rendered = renderXlsx(view);
     viewEl.replaceChildren(rendered);
-    legendEl.textContent = view.matched ? "浅金色底纹为引用定位位置" : "完整原文预览 · 无可匹配高亮";
+    legendEl.textContent = view.matched
+      ? (fine ? "金色文字为匹配到的引用证据词句或表格单元格" : "浅金色底纹为引用定位位置")
+      : "完整原文预览 · 无可匹配高亮";
     cardEl.hidden = false;
     highlightTarget(view);
   }
@@ -227,6 +301,15 @@
       return;
     }
     const query = new URLSearchParams({knowledge_id: knowledgeId, chunk_id: chunkId});
+    const claim = params.get("claim") || "";
+    const question = params.get("question") || "";
+    const context = params.get("context") || "";
+    if (claim.trim()) query.set("claim", claim.trim());
+    if (question.trim()) query.set("question", question.trim());
+    // The surrounding answer sentence is only a disambiguator between
+    // identically worded rows/clauses; pass it through without making it the
+    // citation claim itself.
+    if (context.trim()) query.set("context", context.trim());
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 45000);
     try {

@@ -15,6 +15,7 @@ CORPUS = ROOT / "corpus"
 sys.path.insert(0, str(ROOT / "app"))
 
 import document_preview as preview  # noqa: E402
+import evidence_match as matcher  # noqa: E402
 import rag  # noqa: E402
 
 
@@ -233,6 +234,123 @@ class XlsxTests(unittest.TestCase):
             "",
         )
         self.assertFalse(unmatched["matched"])
+
+
+class EvidencePrecisionTests(unittest.TestCase):
+    """Claim-level highlighting must narrow evidence, not just the page/row."""
+
+    def test_context_breaks_a_tie_between_identical_approval_chains(self) -> None:
+        candidates = [
+            {"text": "普通采购 申请部门负责人 → 采购负责人 → 财务负责人"},
+            {"text": "竞争性谈判 申请部门负责人 → 采购负责人 → 财务负责人"},
+        ]
+        selected = matcher.select_evidence(
+            candidates,
+            claim="需依次由申请部门负责人 → 采购负责人 → 财务负责人审批。",
+            question="",
+            context="采用竞争性谈判方式，需依次由申请部门负责人→采购负责人→财务负责人审批。",
+        )
+        self.assertEqual(selected, [1])
+
+    def test_near_verbatim_clause_outranks_a_context_rich_related_clause(self) -> None:
+        candidates = [
+            {"text": "连续两个季度评为C级，"},
+            {"text": "首次评为C级的，"},
+            {"text": "采购部应在5个工作日内发出书面改进通知，"},
+            {"text": "供应商须在10个工作日内提交纠正措施计划；"},
+        ]
+        claim = (
+            "首次评为C级时，采购部应在5个工作日内发出书面改进通知，"
+            "供应商须在10个工作日内提交纠正措施计划；"
+        )
+        context = (
+            "某供应商绩效得分为68分，属于C级；下一季度再次获得68分，仍为C级。"
+            "首次评为C级时，采购部应发出改进通知。"
+        )
+        selected = matcher.select_evidence(candidates, claim=claim, question="", context=context)
+        self.assertEqual(selected, [1, 2, 3])
+        self.assertNotIn(0, selected)
+
+    def test_thousands_separator_is_not_split_or_matched_as_12_months(self) -> None:
+        candidates = [
+            {"text": "服务期承诺为12个月；"},
+            {"text": "每人每年度上限为12000元；"},
+        ]
+        claim = "每人每年度上限为 12,000元；"
+        self.assertEqual(matcher._claim_atoms(claim), [claim.rstrip("；")])
+        self.assertEqual(matcher.select_evidence(candidates, claim=claim, question="", context=""), [1])
+
+    def test_arithmetic_result_is_not_painted_as_if_source_stated_it(self) -> None:
+        candidates = [
+            {"text": "住宿费上限为650元/人/晚。"},
+            {"text": "伙食补贴标准为120元/人/天。"},
+        ]
+        claim = "总计：1950 + 480 + 240 = 2670元。"
+        self.assertEqual(matcher.select_evidence(candidates, claim=claim, question="", context=""), [])
+
+    def test_real_pdf_claim_spans_cover_the_exact_trigger_and_consequences(self) -> None:
+        path = CORPUS / "04_供应商准入与采购管理规范.pdf"
+        data = path.read_bytes()
+        base_context = (
+            "某供应商某一季度绩效综合得分为68分，属于C级（60-79分）；"
+            "下一季度再次获得68分，仍为C级。连续两次C级触发的管理动作包括："
+            "暂停新增订单并列入淘汰名单。质量、交付两项指标分值分别为40分和30分。"
+        )
+        later_context = (
+            base_context
+            + " "
+            "首次评为C级时，采购部应在5个工作日内发出书面改进通知，"
+            "供应商须在10个工作日内提交纠正措施计划；连续两个季度评为C级后，"
+            "采购部需在30个工作日内完成替代方案评估，涉及核心物资的应同步制定过渡库存计划。"
+        )
+        cases = [
+            (
+                "质量、交付两项指标分值分别为40分",
+                "其中产品/服务质量40分、交付30分",
+                "30个日历日",
+                base_context,
+            ),
+            (
+                "和30分。",
+                "交付30分",
+                "30个日历日",
+                base_context,
+            ),
+            (
+                "首次评为C级时，采购部应在5个工作日内发出书面改进通知，"
+                "供应商须在10个工作日内提交纠正措施计划；",
+                "首次评为C级的，采购部应在5个工作日内",
+                "连续两个季度评为C级",
+                later_context,
+            ),
+            (
+                "连续两个季度评为C级后，采购部需在30个工作日内完成替代方案评估，"
+                "涉及核心物资的应同步制定过渡库存计划。",
+                "30个工作日内完成替代方案评估",
+                "30个日历日",
+                later_context,
+            ),
+        ]
+        for claim, expected, forbidden, context in cases:
+            with self.subTest(claim=claim):
+                view = preview.build_preview(
+                    data,
+                    path.name,
+                    "pdf",
+                    [],
+                    "",
+                    claim=claim,
+                    question="供应商绩效评价与管理动作是什么？",
+                    context=context,
+                )
+                painted = "".join(
+                    line["text"][start:end]
+                    for page in view["pages"]
+                    for line in page["lines"]
+                    for start, end in line.get("marks", [])
+                )
+                self.assertIn(expected, painted)
+                self.assertNotIn(forbidden, painted)
 
 
 class ValidationAndRagTests(unittest.TestCase):

@@ -11,19 +11,16 @@
   const errorBox = $("#error-box");
   const meta = $("#answer-meta");
   const modelName = $("#model-name");
+  const Citations = window.KBCitations;
   let busy = false;
   let lastAnswer = "";
+  let lastQuestion = "";
 
   function esc(text) {
     return String(text).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   }
-  function sourceHref(source, chunkId) {
-    if (!source) return "";
-    const knowledgeId = String(source.knowledge_id || "");
-    const chunk = String(chunkId || source.chunk_id || "");
-    if (!knowledgeId || !chunk) return "";
-    const query = new URLSearchParams({knowledge_id: knowledgeId, chunk_id: chunk});
-    return "/document?" + query.toString();
+  function sourceHref(source, options) {
+    return Citations.documentHref(source, options || {});
   }
   function formatAnswer(text, sources) {
     // Escape first; only whitelisted cosmetic Markdown and safe links are added.
@@ -31,8 +28,14 @@
     html = html.replace(/\*\*([^*]{1,80})\*\*/g, "<strong>$1</strong>");
     html = html.replace(/^#{1,4}\s+(.+)$/gm, "<strong>$1</strong>");
     const byNumber = new Map((sources || []).map(source => [String(source.id), source]));
+    const contexts = Citations.citationContexts(text);
+    let occurrence = 0;
     html = html.replace(/\[(\d{1,2})\]/g, (match, number) => {
-      const href = sourceHref(byNumber.get(number));
+      const context = contexts[occurrence++] || {};
+      const href = sourceHref(byNumber.get(number), {
+        claim: context.claim || "",
+        context: context.context || ""
+      });
       if (!href) return `<span class="citation-missing" title="此编号没有可核验的来源">[${number}]</span>`;
       return `<a class="inline-citation" data-cite="${number}" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="打开原文并高亮出处 ${number}" aria-label="打开来源 ${number} 的原文并高亮对应片段">[${number}]</a>`;
     });
@@ -50,6 +53,7 @@
   function showResult(data) {
     loading.hidden = true; errorBox.hidden = true; empty.hidden = true; result.hidden = false;
     lastAnswer = data.answer || "";
+    lastQuestion = data.question || input.value || "";
     const body = $("#answer-body");
     const sources = Array.isArray(data.sources) ? data.sources : [];
     body.innerHTML = formatAnswer(lastAnswer, sources);
@@ -60,19 +64,28 @@
     list.innerHTML = "";
     $("#sources-head").hidden = sources.length === 0;
     $("#sources-count").textContent = sources.length ? `${sources.length} 条资料片段` : "";
+    const contexts = Citations.citationContexts(lastAnswer);
     sources.forEach((s, index) => {
       const article = document.createElement("article");
       article.className = "source"; article.id = "source-" + s.id;
       const head = document.createElement("div");
       head.className = "source-head";
-      const href = sourceHref(s);
+      // A source card may back several inline citations. Use its first
+      // supporting sentence so opening the card is just as precise as the
+      // inline [n]; the other claims remain one click away via their own [n].
+      const ownClaim = contexts.find(context => String(context.number) === String(s.id));
+      const href = sourceHref(s, {
+        question: lastQuestion,
+        claim: ownClaim ? ownClaim.claim : "",
+        context: ownClaim ? ownClaim.context : ""
+      });
       const opener = document.createElement(href ? "a" : "div");
       opener.className = "source-open" + (href ? "" : " source-open-disabled");
       if (href) {
         opener.href = href;
         opener.target = "_blank";
         opener.rel = "noopener noreferrer";
-        opener.title = "在新标签页打开原文，并定位、高亮这条引用片段";
+        opener.title = "在新标签页打开原文，并定位该来源所支持的首个引用证据";
       }
       opener.innerHTML = `<span class="source-num">[${esc(s.id)}]</span><span class="source-title">${esc(s.title)}</span><span class="source-score">匹配 ${Math.round(Number(s.score) * 100)}%</span><span class="source-open-hint" aria-hidden="true">原文 ↗</span>`;
       const toggle = document.createElement("button");
@@ -96,7 +109,7 @@
     });
     const elapsed = ((Number(data.elapsed_ms) || 0) / 1000).toFixed(1);
     const refused = data.grounded_refusal || sources.length === 0;
-    $("#answer-foot").innerHTML = `<span>${refused ? "未找到足够的回答依据 · 不做无依据猜测" : "点击文内编号或参考来源，打开原文并定位高亮"}</span><span>耗时 ${esc(elapsed)} 秒 · ${esc(data.model || "本地模型")}</span>`;
+    $("#answer-foot").innerHTML = `<span>${refused ? "未找到足够的回答依据 · 不做无依据猜测" : "点击文内编号定位该句证据；点击参考来源定位对应原文"}</span><span>耗时 ${esc(elapsed)} 秒 · ${esc(data.model || "本地模型")}</span>`;
     meta.textContent = refused ? "资料边界" : "已回答 · 可核验";
     send.disabled = false; busy = false;
   }
