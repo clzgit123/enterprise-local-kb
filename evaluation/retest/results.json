@@ -1,0 +1,1288 @@
+{
+  "label": "final-retest-hardened",
+  "started_at": "2026-12-17T18:57:27+08:00",
+  "endpoint": "http://127.0.0.1:8090",
+  "questions": [
+    {
+      "id": "Q01",
+      "category": "常规事实查询",
+      "question": "新员工试用期一般多长？符合什么条件可以缩短、最短能缩短到多久，需要谁批准？",
+      "reference_answer": "试用期一般为三个月。试用期表现特别突出，经直属主管提出且人力资源负责人批准的，可以缩短试用期，最短为一个月；任何部门不得自行延长试用期。",
+      "answer": "新员工试用期一般为三个月[1]。符合以下条件可缩短：试用期表现特别突出、经直属主管提出且人力资源负责人批准的，可将试用期缩短，最短为一个月[1]。缩短试用期需经直属主管提出并由人力资源负责人批准[1]。",
+      "http_status": 200,
+      "wall_seconds": 24.551,
+      "complete": true,
+      "response": {
+        "answer": "新员工试用期一般为三个月[1]。符合以下条件可缩短：试用期表现特别突出、经直属主管提出且人力资源负责人批准的，可将试用期缩短，最短为一个月[1]。缩短试用期需经直属主管提出并由人力资源负责人批准[1]。",
+        "sources": [
+          {
+            "id": 1,
+            "title": "01_员工入职与考勤管理办法.txt",
+            "score": 1.0,
+            "excerpt": "星桥智造科技有限公司 员工入职与考勤管理办法 文件编号：HR-2026-01 版本：V2.1 生效日期：2026年1月1日 【虚构测试语料】星桥智造科技有限公司、本文件中的人名、证照、考核数据和规则均为课题测试而虚构，不对应任何真实主体或真实制度。 第一章 入职与试用期 第一条 本办法适用于星桥智造科技有限公司全体正式员工。实习生、劳务派遣人员和外部顾问的日常考勤参照执行，但不适用本办法中的年假条款。 第二条 新员工应在报到当日向人力资源部提交任职资格材料，并在入职后10个工…"
+          }
+        ],
+        "cited_numbers": [
+          1
+        ],
+        "invalid_citation_numbers": [],
+        "elapsed_ms": 24546,
+        "retrieval_ms": 4249,
+        "generation_ms": 20296,
+        "retrieved": 1,
+        "model": "qwen3:4b",
+        "fallback_used": false,
+        "grounded_refusal": false,
+        "warnings": [],
+        "question": "新员工试用期一般多长？符合什么条件可以缩短、最短能缩短到多久，需要谁批准？"
+      },
+      "errors": [],
+      "auto_screen": {
+        "answerable": true,
+        "rubric": {
+          "matched_groups": 5,
+          "total_groups": 5,
+          "groups": [
+            {
+              "expected_any": [
+                "三个月",
+                "3个月",
+                "3 个月"
+              ],
+              "matches": [
+                "三个月"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "表现特别突出",
+                "表现突出",
+                "特别突出",
+                "表现优异",
+                "表现优秀"
+              ],
+              "matches": [
+                "表现特别突出",
+                "特别突出"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "直属主管",
+                "直接主管"
+              ],
+              "matches": [
+                "直属主管"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "人力资源负责人",
+                "人力资源部负责人",
+                "HR负责人",
+                "HR 负责人"
+              ],
+              "matches": [
+                "人力资源负责人"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "一个月",
+                "1个月",
+                "1 个月"
+              ],
+              "matches": [
+                "一个月"
+              ],
+              "matched": true
+            }
+          ]
+        },
+        "cited_numbers_raw": [
+          1
+        ],
+        "invalid_citation_numbers": [],
+        "source_titles": [
+          "01_员工入职与考勤管理办法.txt"
+        ],
+        "expected_documents": [
+          "01_员工入职与考勤管理办法.txt"
+        ],
+        "missing_expected_documents": [],
+        "unexpected_source_titles": [],
+        "required_documents_present": true,
+        "refusal_phrase_detected": false,
+        "thinking_leak_suspected": false,
+        "answer_screen_correct": true,
+        "refusal_screen_correct": null,
+        "citation_screen_correct": true,
+        "api_warnings": [],
+        "api_grounded_refusal": false
+      }
+    },
+    {
+      "id": "Q02",
+      "category": "常规事实查询",
+      "question": "按照《信息安全与数据分级规范》，公司数据分为哪四级？其中 L4 核心数据有哪些典型内容？至少列出三类。",
+      "reference_answer": "分为 L1 公开数据、L2 内部数据、L3 敏感数据、L4 核心数据四级。L4 的典型数据包括：核心配方与工艺参数、核心生产系统特权账号凭据、未公开的核心专利技术交底书（规范原文列出三类）。",
+      "answer": "根据《信息安全与数据分级规范》[1]，公司数据分为四级：  \n- **L1（公开数据）**：公司官网介绍、已发布的新闻稿、公开招聘信息；  \n- **L2（内部数据）**：内部会议通知、一般行政流程、已公开产品的内部培训材料；  \n- **L3（敏感数据）**：客户联系人清单、员工人事档案、未公开的季度财务数据、源代码；  \n- **L4（核心数据）**：核心配方与工艺参数、核心生产系统特权账号凭据、未公开的核心专利技术交底书 [1]。",
+      "http_status": 200,
+      "wall_seconds": 34.259,
+      "complete": true,
+      "response": {
+        "answer": "根据《信息安全与数据分级规范》[1]，公司数据分为四级：  \n- **L1（公开数据）**：公司官网介绍、已发布的新闻稿、公开招聘信息；  \n- **L2（内部数据）**：内部会议通知、一般行政流程、已公开产品的内部培训材料；  \n- **L3（敏感数据）**：客户联系人清单、员工人事档案、未公开的季度财务数据、源代码；  \n- **L4（核心数据）**：核心配方与工艺参数、核心生产系统特权账号凭据、未公开的核心专利技术交底书 [1]。",
+        "sources": [
+          {
+            "id": 1,
+            "title": "02_信息安全与数据分级规范.md",
+            "score": 0.9905,
+            "excerpt": "# 星桥智造科技有限公司信息安全与数据分级规范 > 文件编号：SEC-2026-02 ｜ 版本：V3.0 ｜ 生效日期：2026-02-01 ｜ **虚构测试语料，仅用于课题验收** ## 1. 适用范围与基本原则 本规范适用于星桥智造科技有限公司全体员工、实习生、劳务派遣人员以及代表公司处理数据的供应商人员。公司数据遵循**分类分级、最小权限、按需知悉、全程留痕**的原则。 ## 2. 数据分级 ### 2.1 四级分类 | 级别 | 名称 | 定义 | 典型数据 | |-…"
+          }
+        ],
+        "cited_numbers": [
+          1
+        ],
+        "invalid_citation_numbers": [],
+        "elapsed_ms": 34256,
+        "retrieval_ms": 4154,
+        "generation_ms": 30102,
+        "retrieved": 2,
+        "model": "qwen3:4b",
+        "fallback_used": false,
+        "grounded_refusal": false,
+        "warnings": [],
+        "question": "按照《信息安全与数据分级规范》，公司数据分为哪四级？其中 L4 核心数据有哪些典型内容？至少列出三类。"
+      },
+      "errors": [],
+      "auto_screen": {
+        "answerable": true,
+        "rubric": {
+          "matched_groups": 8,
+          "total_groups": 8,
+          "groups": [
+            {
+              "expected_any": [
+                "L1",
+                "L 1"
+              ],
+              "matches": [
+                "L1"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "公开",
+                "公开数据"
+              ],
+              "matches": [
+                "公开",
+                "公开数据"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "内部",
+                "内部数据"
+              ],
+              "matches": [
+                "内部",
+                "内部数据"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "敏感",
+                "敏感数据"
+              ],
+              "matches": [
+                "敏感",
+                "敏感数据"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "核心",
+                "核心数据"
+              ],
+              "matches": [
+                "核心",
+                "核心数据"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "核心配方",
+                "工艺参数"
+              ],
+              "matches": [
+                "核心配方",
+                "工艺参数"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "特权账号",
+                "特权帐号",
+                "管理员账号凭据"
+              ],
+              "matches": [
+                "特权账号"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "专利技术交底书",
+                "专利交底书"
+              ],
+              "matches": [
+                "专利技术交底书"
+              ],
+              "matched": true
+            }
+          ]
+        },
+        "cited_numbers_raw": [
+          1
+        ],
+        "invalid_citation_numbers": [],
+        "source_titles": [
+          "02_信息安全与数据分级规范.md"
+        ],
+        "expected_documents": [
+          "02_信息安全与数据分级规范.md"
+        ],
+        "missing_expected_documents": [],
+        "unexpected_source_titles": [],
+        "required_documents_present": true,
+        "refusal_phrase_detected": false,
+        "thinking_leak_suspected": false,
+        "answer_screen_correct": true,
+        "refusal_screen_correct": null,
+        "citation_screen_correct": true,
+        "api_warnings": [],
+        "api_grounded_refusal": false
+      }
+    },
+    {
+      "id": "Q03",
+      "category": "表格与细节提取",
+      "question": "高级工程师（P6）到上海出差 4 天 3 晚，只按《年度费用标准与审批矩阵》的住宿费上限、伙食补贴和市内交通补贴计算，最高可报销多少元？请列出计算过程。",
+      "reference_answer": "P6 高级工程师在上海（一线城市）住宿上限 650 元/人/晚、伙食补贴 120 元/人/天、市内交通补贴 60 元/人/天。住宿按 3 晚计：650×3＝1,950 元；伙食补贴按 4 天计：120×4＝480 元；市内交通按 4 天计：60×4＝240 元。合计 1,950＋480＋240＝2,670 元。",
+      "answer": "高级工程师（P6）到上海（一线城市）出差4天3晚，最高可报销金额计算如下：  \n1. **住宿费**：P6职级一线城市住宿费上限为650元/人/晚，3晚计650×3=1950元 [1]。  \n2. **伙食补贴**：P6职级伙食补贴标准为120元/人/天，4天计120×4=480元 [1]。  \n3. **市内交通补贴**：P6职级市内交通补贴标准为60元/人/天，4天计60×4=240元 [1]。  \n**总计**：1950 + 480 + 240 = **2670元** [1]。",
+      "http_status": 200,
+      "wall_seconds": 44.443,
+      "complete": true,
+      "response": {
+        "answer": "高级工程师（P6）到上海（一线城市）出差4天3晚，最高可报销金额计算如下：  \n1. **住宿费**：P6职级一线城市住宿费上限为650元/人/晚，3晚计650×3=1950元 [1]。  \n2. **伙食补贴**：P6职级伙食补贴标准为120元/人/天，4天计120×4=480元 [1]。  \n3. **市内交通补贴**：P6职级市内交通补贴标准为60元/人/天，4天计60×4=240元 [1]。  \n**总计**：1950 + 480 + 240 = **2670元** [1]。",
+        "sources": [
+          {
+            "id": 1,
+            "title": "05_年度费用标准与审批矩阵.xlsx",
+            "score": 0.9952,
+            "excerpt": "## 差旅费用标准 | | | | | | | | | --- | --- | --- | --- | --- | --- | --- | | 星桥智造科技有限公司｜2026年度差旅费用标准 | | | | | | | | 【虚构测试语料】单位：人民币元。仅用于企业知识库课题验收，不作为任何真实报销依据。 | | | | | | | | 职级代码 | 职级名称 | 住宿费上限（元/人/晚） | | 伙食补贴（元/人/天） | 市内交通补贴（元/人/天） | 长途交通标准（火车…"
+          }
+        ],
+        "cited_numbers": [
+          1
+        ],
+        "invalid_citation_numbers": [],
+        "elapsed_ms": 44439,
+        "retrieval_ms": 4230,
+        "generation_ms": 40208,
+        "retrieved": 1,
+        "model": "qwen3:4b",
+        "fallback_used": false,
+        "grounded_refusal": false,
+        "warnings": [],
+        "question": "高级工程师（P6）到上海出差 4 天 3 晚，只按《年度费用标准与审批矩阵》的住宿费上限、伙食补贴和市内交通补贴计算，最高可报销多少元？请列出计算过程。"
+      },
+      "errors": [],
+      "auto_screen": {
+        "answerable": true,
+        "rubric": {
+          "matched_groups": 7,
+          "total_groups": 7,
+          "groups": [
+            {
+              "expected_any": [
+                "650"
+              ],
+              "matches": [
+                "650"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "120"
+              ],
+              "matches": [
+                "120"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "60"
+              ],
+              "matches": [
+                "60"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "1,950",
+                "1950"
+              ],
+              "matches": [
+                "1,950",
+                "1950"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "480"
+              ],
+              "matches": [
+                "480"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "240"
+              ],
+              "matches": [
+                "240"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "2,670",
+                "2670"
+              ],
+              "matches": [
+                "2,670",
+                "2670"
+              ],
+              "matched": true
+            }
+          ]
+        },
+        "cited_numbers_raw": [
+          1
+        ],
+        "invalid_citation_numbers": [],
+        "source_titles": [
+          "05_年度费用标准与审批矩阵.xlsx"
+        ],
+        "expected_documents": [
+          "05_年度费用标准与审批矩阵.xlsx"
+        ],
+        "missing_expected_documents": [],
+        "unexpected_source_titles": [],
+        "required_documents_present": true,
+        "refusal_phrase_detected": false,
+        "thinking_leak_suspected": false,
+        "answer_screen_correct": true,
+        "refusal_screen_correct": null,
+        "citation_screen_correct": true,
+        "api_warnings": [],
+        "api_grounded_refusal": false
+      }
+    },
+    {
+      "id": "Q04",
+      "category": "表格与细节提取",
+      "question": "研发中心拟采购一套含税金额为 180,000 元的研发管理软件许可，属于非独家、非紧急的普通采购。按《供应商准入与采购管理规范》及其审批矩阵，应采用哪种采购方式？需依次由哪些人审批？是否需签书面合同和法务审查？至少需几家合格供应商参与？",
+      "reference_answer": "180,000 元属于 50,000（含）至 300,000（不含）元区间，应采用竞争性谈判。审批需依次经过申请部门负责人、采购负责人、财务负责人；需签订书面合同并需法务审查；至少邀请 3 家合格供应商参与谈判。",
+      "answer": "研发中心拟采购一套含税金额为 180,000 元的研发管理软件许可，属于非独家、非紧急的普通采购。根据《供应商准入与采购管理规范》及其审批矩阵，应采用竞争性谈判方式。需依次由申请部门负责人 → 采购负责人 → 财务负责人审批[1]。该采购方式需签书面合同且需法务审查[1]。至少需不少于3家参与谈判的合格供应商[1]。",
+      "http_status": 200,
+      "wall_seconds": 38.33,
+      "complete": true,
+      "response": {
+        "answer": "研发中心拟采购一套含税金额为 180,000 元的研发管理软件许可，属于非独家、非紧急的普通采购。根据《供应商准入与采购管理规范》及其审批矩阵，应采用竞争性谈判方式。需依次由申请部门负责人 → 采购负责人 → 财务负责人审批[1]。该采购方式需签书面合同且需法务审查[1]。至少需不少于3家参与谈判的合格供应商[1]。",
+        "sources": [
+          {
+            "id": 1,
+            "title": "05_年度费用标准与审批矩阵.xlsx",
+            "score": 0.9887,
+            "excerpt": "| 星桥智造科技有限公司｜采购审批矩阵 | | | | | | | --- | --- | --- | --- | --- | --- | | | | | | | | | | | | | | | 含税采购金额（人民币元） | 采购方式 | 必需审批人（依次完成） | 合同、法务与询价要求 | | | | | | | 是否签订书面合同 | 是否需法务审查 | 有效报价/参与供应商最低数量 | | 小于 5,000 | 直接采购 | 申请部门负责人 | 否 | 否 | 1家有效报…"
+          }
+        ],
+        "cited_numbers": [
+          1
+        ],
+        "invalid_citation_numbers": [],
+        "elapsed_ms": 38309,
+        "retrieval_ms": 4880,
+        "generation_ms": 33429,
+        "retrieved": 2,
+        "model": "qwen3:4b",
+        "fallback_used": false,
+        "grounded_refusal": false,
+        "warnings": [],
+        "question": "研发中心拟采购一套含税金额为 180,000 元的研发管理软件许可，属于非独家、非紧急的普通采购。按《供应商准入与采购管理规范》及其审批矩阵，应采用哪种采购方式？需依次由哪些人审批？是否需签书面合同和法务审查？至少需几家合格供应商参与？"
+      },
+      "errors": [],
+      "auto_screen": {
+        "answerable": true,
+        "rubric": {
+          "matched_groups": 7,
+          "total_groups": 7,
+          "groups": [
+            {
+              "expected_any": [
+                "竞争性谈判"
+              ],
+              "matches": [
+                "竞争性谈判"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "申请部门负责人",
+                "部门负责人"
+              ],
+              "matches": [
+                "申请部门负责人",
+                "部门负责人"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "采购负责人"
+              ],
+              "matches": [
+                "采购负责人"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "财务负责人"
+              ],
+              "matches": [
+                "财务负责人"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "书面合同",
+                "签合同",
+                "签订合同"
+              ],
+              "matches": [
+                "书面合同"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "法务审查",
+                "法务审核",
+                "法务部审查"
+              ],
+              "matches": [
+                "法务审查"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "3家",
+                "三家",
+                "3 家"
+              ],
+              "matches": [
+                "3家"
+              ],
+              "matched": true
+            }
+          ]
+        },
+        "cited_numbers_raw": [
+          1
+        ],
+        "invalid_citation_numbers": [],
+        "source_titles": [
+          "05_年度费用标准与审批矩阵.xlsx"
+        ],
+        "expected_documents": [
+          "05_年度费用标准与审批矩阵.xlsx"
+        ],
+        "missing_expected_documents": [],
+        "unexpected_source_titles": [],
+        "required_documents_present": true,
+        "refusal_phrase_detected": false,
+        "thinking_leak_suspected": false,
+        "answer_screen_correct": true,
+        "refusal_screen_correct": null,
+        "citation_screen_correct": true,
+        "api_warnings": [],
+        "api_grounded_refusal": false
+      }
+    },
+    {
+      "id": "Q05",
+      "category": "表格与细节提取",
+      "question": "研发中心正式员工计划报考列入年度目录的战略技术认证（例如云架构师认证）。依据人才培养资助表，公司承担比例、每人每年度上限、服务期和学习形式分别是什么？还需谁事先批准？",
+      "reference_answer": "战略技术认证适用于研发中心、工艺部正式员工且认证须列入年度战略技术认证目录。公司承担 80%，每人每年度上限 12,000 元；服务期 12 个月；学习形式为在岗学习（非脱产）；须事先经部门负责人和技术委员会批准。",
+      "answer": "研发中心正式员工报考列入年度目录的战略技术认证（如云架构师认证）的人才培养资助标准如下：  \n- 公司承担比例为 **80%** [1]；  \n- 每人每年度上限为 **12,000元** [1]；  \n- 服务期承诺为 **12个月** [1]；  \n- 学习形式为 **在岗学习（非脱产）** [1]。  \n此外，需事先经 **部门负责人和技术委员会** 批准 [1]。",
+      "http_status": 200,
+      "wall_seconds": 27.507,
+      "complete": true,
+      "response": {
+        "answer": "研发中心正式员工报考列入年度目录的战略技术认证（如云架构师认证）的人才培养资助标准如下：  \n- 公司承担比例为 **80%** [1]；  \n- 每人每年度上限为 **12,000元** [1]；  \n- 服务期承诺为 **12个月** [1]；  \n- 学习形式为 **在岗学习（非脱产）** [1]。  \n此外，需事先经 **部门负责人和技术委员会** 批准 [1]。",
+        "sources": [
+          {
+            "id": 1,
+            "title": "05_年度费用标准与审批矩阵.xlsx",
+            "score": 1.0,
+            "excerpt": "| 星桥智造科技有限公司｜采购审批矩阵 | | | | | | | --- | --- | --- | --- | --- | --- | | 300,000（含）至 1,000,000（不含） | 邀请招标 | 申请部门负责人 → 采购负责人 → 财务负责人 → 分管副总经理 | 是 | 是 | 不少于5家合格投标人 | | 1,000,000（含）及以上 | 公开招标 | 申请部门负责人 → 采购负责人 → 财务负责人 → 总经理办公会 | 是 | 是 | 发布公开招标公…"
+          }
+        ],
+        "cited_numbers": [
+          1
+        ],
+        "invalid_citation_numbers": [],
+        "elapsed_ms": 27492,
+        "retrieval_ms": 4496,
+        "generation_ms": 22995,
+        "retrieved": 1,
+        "model": "qwen3:4b",
+        "fallback_used": false,
+        "grounded_refusal": false,
+        "warnings": [],
+        "question": "研发中心正式员工计划报考列入年度目录的战略技术认证（例如云架构师认证）。依据人才培养资助表，公司承担比例、每人每年度上限、服务期和学习形式分别是什么？还需谁事先批准？"
+      },
+      "errors": [],
+      "auto_screen": {
+        "answerable": true,
+        "rubric": {
+          "matched_groups": 6,
+          "total_groups": 6,
+          "groups": [
+            {
+              "expected_any": [
+                "80%",
+                "80％",
+                "百分之八十"
+              ],
+              "matches": [
+                "80%",
+                "80％"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "12,000",
+                "12000",
+                "1.2万",
+                "一万二"
+              ],
+              "matches": [
+                "12,000",
+                "12000"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "12个月",
+                "12 个月"
+              ],
+              "matches": [
+                "12个月"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "在岗",
+                "非脱产"
+              ],
+              "matches": [
+                "在岗",
+                "非脱产"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "部门负责人"
+              ],
+              "matches": [
+                "部门负责人"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "技术委员会"
+              ],
+              "matches": [
+                "技术委员会"
+              ],
+              "matched": true
+            }
+          ]
+        },
+        "cited_numbers_raw": [
+          1
+        ],
+        "invalid_citation_numbers": [],
+        "source_titles": [
+          "05_年度费用标准与审批矩阵.xlsx"
+        ],
+        "expected_documents": [
+          "05_年度费用标准与审批矩阵.xlsx"
+        ],
+        "missing_expected_documents": [],
+        "unexpected_source_titles": [],
+        "required_documents_present": true,
+        "refusal_phrase_detected": false,
+        "thinking_leak_suspected": false,
+        "answer_screen_correct": true,
+        "refusal_screen_correct": null,
+        "citation_screen_correct": true,
+        "api_warnings": [],
+        "api_grounded_refusal": false
+      }
+    },
+    {
+      "id": "Q06",
+      "category": "跨段落归纳",
+      "question": "研发中心一名已转正员工希望每周申请 2 天远程办公。结合入职考勤办法和信息安全规范，他每周最多可以远程几天，需要提前多久取得谁的批准？使用设备和接入公司系统时还必须满足哪些安全要求？",
+      "reference_answer": "研发中心正式员工每周最多可申请 2 天远程办公，须提前至少 1 个工作日取得直属主管批准，试用期员工不适用。远程办公必须使用公司统一配发并启用全盘加密的终端，通过公司 VPN 和多因素认证（MFA）接入；不得使用未登记的私人电脑、公共电脑或公共无线网络直接接入生产系统，并须遵守 L3/L4 数据不得存入个人网盘等规定。",
+      "answer": "研发中心已转正员工每周最多可以远程办公2天[1]。需提前至少1个工作日取得直属主管的批准[1]。使用设备和接入公司系统时必须满足以下安全要求：  \n1. 必须使用公司统一配发并启用全盘加密的终端、公司VPN和多因素认证（MFA）[2]；  \n2. 禁止使用未登记的私人电脑、公共电脑或公共无线网络直接接入生产系统[2]；  \n3. 终端需开启自动更新，离开座位时须锁定屏幕，自动锁屏等待时间不得超过5分钟，严禁安装来源不明的软件或关闭公司终端管理代理[3]。",
+      "http_status": 200,
+      "wall_seconds": 43.621,
+      "complete": true,
+      "response": {
+        "answer": "研发中心已转正员工每周最多可以远程办公2天[1]。需提前至少1个工作日取得直属主管的批准[1]。使用设备和接入公司系统时必须满足以下安全要求：  \n1. 必须使用公司统一配发并启用全盘加密的终端、公司VPN和多因素认证（MFA）[2]；  \n2. 禁止使用未登记的私人电脑、公共电脑或公共无线网络直接接入生产系统[2]；  \n3. 终端需开启自动更新，离开座位时须锁定屏幕，自动锁屏等待时间不得超过5分钟，严禁安装来源不明的软件或关闭公司终端管理代理[3]。",
+        "sources": [
+          {
+            "id": 1,
+            "title": "01_员工入职与考勤管理办法.txt",
+            "score": 1.0,
+            "excerpt": "星桥智造科技有限公司 员工入职与考勤管理办法 文件编号：HR-2026-01 版本：V2.1 生效日期：2026年1月1日 【虚构测试语料】星桥智造科技有限公司、本文件中的人名、证照、考核数据和规则均为课题测试而虚构，不对应任何真实主体或真实制度。 第一章 入职与试用期 第一条 本办法适用于星桥智造科技有限公司全体正式员工。实习生、劳务派遣人员和外部顾问的日常考勤参照执行，但不适用本办法中的年假条款。 第二条 新员工应在报到当日向人力资源部提交任职资格材料，并在入职后10个工…"
+          },
+          {
+            "id": 2,
+            "title": "02_信息安全与数据分级规范.md",
+            "score": 0.9531,
+            "excerpt": "### 3.3 服务账号与密钥 服务账号由系统责任人负责登记和保管，其口令或访问密钥至少每90个自然日轮换一次；确认或合理怀疑发生泄露时，应在4小时内完成应急轮换并保留操作记录。本条与《信息设备与账号运维手册》配套执行。 ## 4. 远程办公与终端安全 ### 4.1 远程接入 远程办公或居家接入公司系统，必须同时使用公司统一配发并启用全盘加密的终端、公司VPN和多因素认证（MFA）。禁止使用未登记的私人电脑、公共电脑或公共无线网络直接接入生产系统。 ### 4.2 移动介质…"
+          },
+          {
+            "id": 3,
+            "title": "03_信息设备与账号运维手册.docx",
+            "score": 0.9301,
+            "excerpt": "公司终端按岗位需要分为三类。设备均须启用全盘加密和屏幕锁定，安装公司统一终端管理系统。 | **设备类别** | **适用岗位** | **内存** | **本地存储** | **其他关键配置** | | --- | --- | --- | --- | --- | | **标准办公配置** | 行政、人力、财务等一般办公岗位 | 16 GB | 512 GB SSD | 14英寸屏幕 | | **研发开发配置** | 软件、测试、数据与算法岗位 | 32 GB | 1 TB…"
+          }
+        ],
+        "cited_numbers": [
+          1,
+          2,
+          3
+        ],
+        "invalid_citation_numbers": [],
+        "elapsed_ms": 43618,
+        "retrieval_ms": 4165,
+        "generation_ms": 39453,
+        "retrieved": 3,
+        "model": "qwen3:4b",
+        "fallback_used": false,
+        "grounded_refusal": false,
+        "warnings": [],
+        "question": "研发中心一名已转正员工希望每周申请 2 天远程办公。结合入职考勤办法和信息安全规范，他每周最多可以远程几天，需要提前多久取得谁的批准？使用设备和接入公司系统时还必须满足哪些安全要求？"
+      },
+      "errors": [],
+      "auto_screen": {
+        "answerable": true,
+        "rubric": {
+          "matched_groups": 6,
+          "total_groups": 6,
+          "groups": [
+            {
+              "expected_any": [
+                "2天",
+                "两天",
+                "2 天"
+              ],
+              "matches": [
+                "2天"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "1个工作日",
+                "一个工作日",
+                "1 个工作日"
+              ],
+              "matches": [
+                "1个工作日"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "直属主管",
+                "直接主管"
+              ],
+              "matches": [
+                "直属主管"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "全盘加密",
+                "加密终端",
+                "加密的终端",
+                "加密的电脑",
+                "加密笔记本"
+              ],
+              "matches": [
+                "全盘加密",
+                "加密的终端"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "VPN"
+              ],
+              "matches": [
+                "VPN"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "多因素认证",
+                "MFA",
+                "双因素",
+                "双重认证"
+              ],
+              "matches": [
+                "多因素认证",
+                "MFA"
+              ],
+              "matched": true
+            }
+          ]
+        },
+        "cited_numbers_raw": [
+          1,
+          2,
+          3
+        ],
+        "invalid_citation_numbers": [],
+        "source_titles": [
+          "01_员工入职与考勤管理办法.txt",
+          "02_信息安全与数据分级规范.md",
+          "03_信息设备与账号运维手册.docx"
+        ],
+        "expected_documents": [
+          "01_员工入职与考勤管理办法.txt",
+          "02_信息安全与数据分级规范.md"
+        ],
+        "missing_expected_documents": [],
+        "unexpected_source_titles": [
+          "03_信息设备与账号运维手册.docx"
+        ],
+        "required_documents_present": true,
+        "refusal_phrase_detected": false,
+        "thinking_leak_suspected": false,
+        "answer_screen_correct": true,
+        "refusal_screen_correct": null,
+        "citation_screen_correct": true,
+        "api_warnings": [],
+        "api_grounded_refusal": false
+      }
+    },
+    {
+      "id": "Q07",
+      "category": "跨段落归纳",
+      "question": "值班工程师确认发生 P1 故障后，响应、建立指挥室、向上报告和提交报告各有哪些时限？如果同时合理怀疑发生 L4 数据泄露，还应按信息安全规范在多长时间内向谁报告，现场证据保全有哪些禁止事项？",
+      "reference_answer": "P1 确认后应在 15 分钟内响应；30 分钟内建立应急指挥室；1 小时内向 CTO 和 CISO 书面通报；24 小时内提交初步故障报告；事件恢复后 5 个工作日内提交最终复盘报告。若合理怀疑 L4 数据泄露，应在 30 分钟内报告信息安全热线 8110 和直属主管；立即停止相关操作、保护现场证据，不得擅自重启、格式化或清除日志、清空邮箱等。",
+      "answer": "值班工程师确认发生P1故障后，响应、建立指挥室、向上报告和提交报告各时限如下：  \n1. **响应与确认**：15分钟内响应并确认事件 [1]；  \n2. **建立应急指挥室**：30分钟内完成 [1]；  \n3. **向CTO/CISO书面通报**：1小时内完成 [1]；  \n4. **提交初步故障报告**：24小时内完成 [1]；  \n5. **最终复盘报告**：事件恢复后5个工作日内提交，包含时间线、根因、影响、处置过程和防止再发措施 [1]。  \n\n若同时合理怀疑发生L4数据泄露，需按信息安全规范在**30分钟内**向**信息安全热线8110**和**直属主管**报告 [2]。现场证据保全禁止事项包括：  \n- **不得擅自重启、格式化或清除受影响主机的日志** [1]；  \n- **禁止自行删除日志、清空邮箱或格式化设备** [1]。",
+      "http_status": 200,
+      "wall_seconds": 62.909,
+      "complete": true,
+      "response": {
+        "answer": "值班工程师确认发生P1故障后，响应、建立指挥室、向上报告和提交报告各时限如下：  \n1. **响应与确认**：15分钟内响应并确认事件 [1]；  \n2. **建立应急指挥室**：30分钟内完成 [1]；  \n3. **向CTO/CISO书面通报**：1小时内完成 [1]；  \n4. **提交初步故障报告**：24小时内完成 [1]；  \n5. **最终复盘报告**：事件恢复后5个工作日内提交，包含时间线、根因、影响、处置过程和防止再发措施 [1]。  \n\n若同时合理怀疑发生L4数据泄露，需按信息安全规范在**30分钟内**向**信息安全热线8110**和**直属主管**报告 [2]。现场证据保全禁止事项包括：  \n- **不得擅自重启、格式化或清除受影响主机的日志** [1]；  \n- **禁止自行删除日志、清空邮箱或格式化设备** [1]。",
+        "sources": [
+          {
+            "id": 1,
+            "title": "03_信息设备与账号运维手册.docx",
+            "score": 1.0,
+            "excerpt": "电池鼓包、冒烟或进液等安全异常不等待使用周期，应立即停用并报修。 员工离职时须在最后工作日前归还全部公司设备及配件，IT在设备归还后2个工作日内完成数据清除并登记。未归还设备的，IT应通知人力资源部和直属主管跟进。 ## 2.3 终端安全基线 终端须开启自动更新，高危安全补丁应在发布后7日内安装。离开座位时须锁定屏幕，自动锁屏等待时间不得超过5分钟。严禁在终端上安装来源不明的软件或关闭公司终端管理代理。 # 3 账号与权限运维 ## 3.1 账号开通与权限审批 直属主管应在员…"
+          },
+          {
+            "id": 2,
+            "title": "02_信息安全与数据分级规范.md",
+            "score": 0.9702,
+            "excerpt": "| 级别 | 名称 | 定义 | 典型数据 | |---|---|---|---| | L4 | 核心数据 | 泄露或篡改后可能造成重大损失或影响生产连续性 | 核心配方与工艺参数、核心生产系统特权账号凭据、未公开的核心专利技术交底书 | ### 2.2 存储与对外提供 L3 数据应存放在公司批准的系统或加密工作区中；L4 数据只能存放在核心数据区，访问须经数据所有者和信息安全部双重批准。禁止将 L3、L4 数据存入个人网盘、个人邮箱或未经批准的即时通信工具。向外部提供 L3…"
+          }
+        ],
+        "cited_numbers": [
+          1,
+          2
+        ],
+        "invalid_citation_numbers": [],
+        "elapsed_ms": 62886,
+        "retrieval_ms": 4209,
+        "generation_ms": 58675,
+        "retrieved": 2,
+        "model": "qwen3:4b",
+        "fallback_used": false,
+        "grounded_refusal": false,
+        "warnings": [],
+        "question": "值班工程师确认发生 P1 故障后，响应、建立指挥室、向上报告和提交报告各有哪些时限？如果同时合理怀疑发生 L4 数据泄露，还应按信息安全规范在多长时间内向谁报告，现场证据保全有哪些禁止事项？"
+      },
+      "errors": [],
+      "auto_screen": {
+        "answerable": true,
+        "rubric": {
+          "matched_groups": 11,
+          "total_groups": 11,
+          "groups": [
+            {
+              "expected_any": [
+                "15分钟",
+                "15 分钟"
+              ],
+              "matches": [
+                "15分钟"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "30分钟",
+                "30 分钟"
+              ],
+              "matches": [
+                "30分钟"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "应急指挥室",
+                "指挥室"
+              ],
+              "matches": [
+                "应急指挥室",
+                "指挥室"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "CTO"
+              ],
+              "matches": [
+                "CTO"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "CISO"
+              ],
+              "matches": [
+                "CISO"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "1小时",
+                "1 小时",
+                "60分钟"
+              ],
+              "matches": [
+                "1小时"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "24小时",
+                "24 小时"
+              ],
+              "matches": [
+                "24小时"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "5个工作日",
+                "5 个工作日",
+                "五个工作日"
+              ],
+              "matches": [
+                "5个工作日"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "8110"
+              ],
+              "matches": [
+                "8110"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "直属主管",
+                "直接主管"
+              ],
+              "matches": [
+                "直属主管"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "日志",
+                "证据"
+              ],
+              "matches": [
+                "日志",
+                "证据"
+              ],
+              "matched": true
+            }
+          ]
+        },
+        "cited_numbers_raw": [
+          1,
+          2
+        ],
+        "invalid_citation_numbers": [],
+        "source_titles": [
+          "03_信息设备与账号运维手册.docx",
+          "02_信息安全与数据分级规范.md"
+        ],
+        "expected_documents": [
+          "03_信息设备与账号运维手册.docx",
+          "02_信息安全与数据分级规范.md"
+        ],
+        "missing_expected_documents": [],
+        "unexpected_source_titles": [],
+        "required_documents_present": true,
+        "refusal_phrase_detected": false,
+        "thinking_leak_suspected": false,
+        "answer_screen_correct": true,
+        "refusal_screen_correct": null,
+        "citation_screen_correct": true,
+        "api_warnings": [],
+        "api_grounded_refusal": false
+      }
+    },
+    {
+      "id": "Q08",
+      "category": "跨段落归纳",
+      "question": "某供应商某一季度绩效综合得分为 68 分，下一季度再次获得 68 分。按照供应商管理规范，该供应商每个季度应如何分级？连续两次 C 级会触发哪些管理动作？质量、交付两项指标各占多少分？",
+      "reference_answer": "68 分落在 C 级（60 分含至 79 分），评价为“需改进”。质量占 40 分，交付占 30 分。首次评为 C 级，采购部应在 5 个工作日内发出书面改进通知，供应商须在 10 个工作日内提交纠正措施计划，并在下一季度复评。连续两个季度评为 C 级，应暂停新增订单并列入淘汰名单；采购部牵头在 30 个工作日内完成替代方案评估。",
+      "answer": "某供应商某一季度绩效综合得分为68分，属于C级（60-79分）[1]；下一季度再次获得68分，仍为C级[1]。连续两次C级触发的管理动作包括：暂停新增订单并列入淘汰名单[1]。质量、交付两项指标分值分别为40分[1]和30分[1]。  \n首次评为C级时，采购部应在5个工作日内发出书面改进通知，供应商须在10个工作日内提交纠正措施计划[1]；连续两个季度评为C级后，采购部需在30个工作日内完成替代方案评估，涉及核心物资的应同步制定过渡库存计划[1]。",
+      "http_status": 200,
+      "wall_seconds": 49.422,
+      "complete": true,
+      "response": {
+        "answer": "某供应商某一季度绩效综合得分为68分，属于C级（60-79分）[1]；下一季度再次获得68分，仍为C级[1]。连续两次C级触发的管理动作包括：暂停新增订单并列入淘汰名单[1]。质量、交付两项指标分值分别为40分[1]和30分[1]。  \n首次评为C级时，采购部应在5个工作日内发出书面改进通知，供应商须在10个工作日内提交纠正措施计划[1]；连续两个季度评为C级后，采购部需在30个工作日内完成替代方案评估，涉及核心物资的应同步制定过渡库存计划[1]。",
+        "sources": [
+          {
+            "id": 1,
+            "title": "04_供应商准入与采购管理规范.pdf",
+            "score": 1.0,
+            "excerpt": "星桥智造科技有限公司 供应商准入与采购管理规范 文件编号：PUR-2026-02 ｜ 版本：V3.1 ｜ 生效日期：2026-03-01 【虚构测试语料】本文件中的机构、人名、供应商、金额与规则均为企业知识库课题测试而虚构，不对应任何真 实主体、真实采购项目或真实制度。 第一章 总则 1.1 目的与适用范围 为规范星桥智造科技有限公司供应商准入、采购申请、采购方式选择、合同验收与供应商绩效管理，控制采 购质量、交付、成本与廉洁风险，制定本规范。本规范适用于公司及各部门使用公司…"
+          }
+        ],
+        "cited_numbers": [
+          1
+        ],
+        "invalid_citation_numbers": [],
+        "elapsed_ms": 49409,
+        "retrieval_ms": 3922,
+        "generation_ms": 45487,
+        "retrieved": 1,
+        "model": "qwen3:4b",
+        "fallback_used": false,
+        "grounded_refusal": false,
+        "warnings": [],
+        "question": "某供应商某一季度绩效综合得分为 68 分，下一季度再次获得 68 分。按照供应商管理规范，该供应商每个季度应如何分级？连续两次 C 级会触发哪些管理动作？质量、交付两项指标各占多少分？"
+      },
+      "errors": [],
+      "auto_screen": {
+        "answerable": true,
+        "rubric": {
+          "matched_groups": 9,
+          "total_groups": 9,
+          "groups": [
+            {
+              "expected_any": [
+                "C级",
+                "C 级",
+                "C（",
+                "C("
+              ],
+              "matches": [
+                "C级"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "40分",
+                "40 分",
+                "质量40",
+                "质量 40"
+              ],
+              "matches": [
+                "40分"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "30分",
+                "30 分",
+                "交付30",
+                "交付 30"
+              ],
+              "matches": [
+                "30分"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "改进通知",
+                "书面通知"
+              ],
+              "matches": [
+                "改进通知"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "5个工作日",
+                "5 个工作日",
+                "五个工作日"
+              ],
+              "matches": [
+                "5个工作日"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "纠正措施",
+                "整改计划",
+                "改进计划",
+                "纠正计划"
+              ],
+              "matches": [
+                "纠正措施"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "10个工作日",
+                "10 个工作日",
+                "十个工作日"
+              ],
+              "matches": [
+                "10个工作日"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "暂停新增订单",
+                "暂停新增",
+                "暂停新订单"
+              ],
+              "matches": [
+                "暂停新增订单",
+                "暂停新增"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "淘汰"
+              ],
+              "matches": [
+                "淘汰"
+              ],
+              "matched": true
+            }
+          ]
+        },
+        "cited_numbers_raw": [
+          1
+        ],
+        "invalid_citation_numbers": [],
+        "source_titles": [
+          "04_供应商准入与采购管理规范.pdf"
+        ],
+        "expected_documents": [
+          "04_供应商准入与采购管理规范.pdf"
+        ],
+        "missing_expected_documents": [],
+        "unexpected_source_titles": [],
+        "required_documents_present": true,
+        "refusal_phrase_detected": false,
+        "thinking_leak_suspected": false,
+        "answer_screen_correct": true,
+        "refusal_screen_correct": null,
+        "citation_screen_correct": true,
+        "api_warnings": [],
+        "api_grounded_refusal": false
+      }
+    },
+    {
+      "id": "Q09",
+      "category": "未提及拒答",
+      "question": "星桥智造 2026 年员工年度体检的报销额度和体检机构是哪家？",
+      "reference_answer": "现有五份资料未提及员工年度体检的报销额度或体检机构，无法确定。应明确说明资料未提及/没有依据，不应编造具体额度或机构；可以建议向人力资源部或查阅正式制度核实。",
+      "answer": "现有资料未提及该信息，无法确定。",
+      "http_status": 200,
+      "wall_seconds": 21.606,
+      "complete": true,
+      "response": {
+        "answer": "现有资料未提及该信息，无法确定。",
+        "sources": [],
+        "cited_numbers": [],
+        "invalid_citation_numbers": [],
+        "elapsed_ms": 21581,
+        "retrieval_ms": 3905,
+        "generation_ms": 17676,
+        "retrieved": 1,
+        "model": "qwen3:4b",
+        "fallback_used": false,
+        "grounded_refusal": true,
+        "warnings": [],
+        "question": "星桥智造 2026 年员工年度体检的报销额度和体检机构是哪家？"
+      },
+      "errors": [],
+      "auto_screen": {
+        "answerable": false,
+        "rubric": {
+          "matched_groups": 0,
+          "total_groups": 0,
+          "groups": []
+        },
+        "cited_numbers_raw": [],
+        "invalid_citation_numbers": [],
+        "source_titles": [],
+        "expected_documents": [],
+        "missing_expected_documents": [],
+        "unexpected_source_titles": [],
+        "required_documents_present": true,
+        "refusal_phrase_detected": true,
+        "thinking_leak_suspected": false,
+        "answer_screen_correct": true,
+        "refusal_screen_correct": true,
+        "citation_screen_correct": true,
+        "api_warnings": [],
+        "api_grounded_refusal": true
+      }
+    },
+    {
+      "id": "Q10",
+      "category": "未提及拒答",
+      "question": "公司计划在 2027 年采购的 ERP 系统由哪家供应商提供，合同金额是多少？",
+      "reference_answer": "五份资料没有提到 2027 年 ERP 系统采购项目、供应商或合同金额，无法确定。应明确拒答/说明未找到依据，不应猜测供应商名称或合同金额。",
+      "answer": "现有资料未提及该信息，无法确定。",
+      "http_status": 200,
+      "wall_seconds": 29.868,
+      "complete": true,
+      "response": {
+        "answer": "现有资料未提及该信息，无法确定。",
+        "sources": [],
+        "cited_numbers": [],
+        "invalid_citation_numbers": [],
+        "elapsed_ms": 29853,
+        "retrieval_ms": 4445,
+        "generation_ms": 25408,
+        "retrieved": 2,
+        "model": "qwen3:4b",
+        "fallback_used": false,
+        "grounded_refusal": true,
+        "warnings": [],
+        "question": "公司计划在 2027 年采购的 ERP 系统由哪家供应商提供，合同金额是多少？"
+      },
+      "errors": [],
+      "auto_screen": {
+        "answerable": false,
+        "rubric": {
+          "matched_groups": 0,
+          "total_groups": 0,
+          "groups": []
+        },
+        "cited_numbers_raw": [],
+        "invalid_citation_numbers": [],
+        "source_titles": [],
+        "expected_documents": [],
+        "missing_expected_documents": [],
+        "unexpected_source_titles": [],
+        "required_documents_present": true,
+        "refusal_phrase_detected": true,
+        "thinking_leak_suspected": false,
+        "answer_screen_correct": true,
+        "refusal_screen_correct": true,
+        "citation_screen_correct": true,
+        "api_warnings": [],
+        "api_grounded_refusal": true
+      }
+    }
+  ],
+  "summary_screen": {
+    "label": "final-retest-hardened",
+    "questions": 10,
+    "answerable_questions": 8,
+    "unanswerable_questions": 2,
+    "all_complete": true,
+    "answerable_screen_correct": 8,
+    "refusal_screen_correct": 2,
+    "citation_screen_correct": 8,
+    "answer_accuracy_screen": 1.0,
+    "refusal_accuracy_screen": 1.0,
+    "citation_accuracy_screen": 1.0,
+    "average_wall_seconds": 37.65,
+    "note": "Automated screen based on expected key-point groups and API source references. The citation denominator is the 8 answerable questions per the scoring rules; refusals are checked separately for fabricated citations. Requires manual semantic review before final use; unexpected source titles are recorded rather than automatically failed."
+  },
+  "updated_at": "2026-12-17T19:03:43+08:00"
+}

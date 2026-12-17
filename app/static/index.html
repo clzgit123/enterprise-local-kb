@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>星桥智造 · 本地知识库</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">知</div>
+      <div>
+        <div class="brand-name">星桥智造 <span>·</span> 本地知识库</div>
+        <div class="brand-sub">企业制度问答助手</div>
+      </div>
+    </div>
+    <div class="status" id="status" role="status" aria-live="polite">
+      <span class="dot" aria-hidden="true"></span><span id="status-text">正在检查本地服务…</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="eyebrow"><span>LOCAL RAG</span><i></i>资料可追溯</div>
+      <h1 id="hero-title">问制度，先看原文。<br><em>答案，有迹可循。</em></h1>
+      <p class="lede">由本机部署的 WeKnora 混合检索与本地模型作答。每一条结论都标注来源，资料没有写的，不替它编。</p>
+    </section>
+
+    <section class="workspace" aria-label="知识库问答">
+      <div class="ask-card">
+        <div class="card-head">
+          <div><span class="step">01</span><h2>提出你的问题</h2></div>
+          <span class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 2.9 7.7 7 10 4.1-2.3 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>本机处理 · 不上传云端</span>
+        </div>
+        <form id="ask-form" autocomplete="off">
+          <label class="sr-only" for="question">输入你的问题</label>
+          <textarea id="question" name="question" rows="3" maxlength="600" placeholder="例如：P6 高级工程师到上海出差 4 天 3 晚，最高可报销多少元？" required></textarea>
+          <div class="form-foot">
+            <span class="hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> 发送</span>
+            <span class="count"><b id="char-count">0</b> / 600</span>
+            <button type="submit" class="send" id="send-btn"><span>开始查询</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </form>
+      </div>
+
+      <div class="answer-card" id="answer-card" aria-live="polite">
+        <div class="card-head">
+          <div><span class="step">02</span><h2>答案与出处</h2></div>
+          <span class="meta" id="answer-meta">等待提问</span>
+        </div>
+        <div class="empty" id="empty-state">
+          <div class="empty-illustration" aria-hidden="true"><span>[1]</span><div></div><span>✓</span></div>
+          <p>你的答案会出现在这里，<br>并标出所依据的资料片段。</p>
+        </div>
+        <div class="loading" id="loading" hidden>
+          <div class="loader" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div><strong>正在检索资料并组织答案…</strong><small>本地模型生成需要几秒钟，请稍候。</small></div>
+        </div>
+        <div id="error-box" class="error" role="alert" hidden></div>
+        <div id="result" hidden>
+          <div class="answer-label"><span></span>回答</div>
+          <div class="answer-body" id="answer-body"></div>
+          <div class="warnings" id="warnings" hidden></div>
+          <div class="sources-head" id="sources-head">
+            <div class="answer-label"><span></span>参考来源</div>
+            <span id="sources-count"></span>
+          </div>
+          <div class="sources" id="sources"></div>
+          <div class="answer-foot" id="answer-foot"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="examples" aria-labelledby="examples-title">
+      <div class="examples-head">
+        <div><span class="eyebrow">TRY IT</span><h2 id="examples-title">从一个问题开始</h2></div>
+        <span class="examples-note">点击示例，立即填入</span>
+      </div>
+      <div class="example-grid">
+        <button type="button" class="example" data-q="新员工试用期一般多长？符合什么条件可以缩短、最短能缩短到多久，需要谁批准？">
+          <span class="tag fact">制度细则</span><p>新员工的试用期有哪些规定？</p><small>岗位与人事 <span>→</span></small>
+        </button>
+        <button type="button" class="example" data-q="高级工程师（P6）到上海出差 4 天 3 晚，只按《年度费用标准与审批矩阵》的住宿费上限、伙食补贴和市内交通补贴计算，最高可报销多少元？请列出计算过程。">
+          <span class="tag table">表格计算</span><p>去上海出差 4 天 3 晚，能报销多少？</p><small>差旅标准 <span>→</span></small>
+        </button>
+        <button type="button" class="example" data-q="供应商年度评价中，如果某供应商得 68 分，属于什么等级？首次评为该等级以及连续两个季度评为该等级，分别要触发哪些处理措施？">
+          <span class="tag cross">跨段归纳</span><p>供应商得 68 分，会触发哪些处理？</p><small>供应商管理 <span>→</span></small>
+        </button>
+        <button type="button" class="example" data-q="公司员工年度体检的报销额度和指定体检机构是什么？">
+          <span class="tag guard">边界提问</span><p>员工年度体检的额度与机构是什么？</p><small>检验“不知道”的诚实 <span>→</span></small>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>星桥智造 · 本地知识库问答</span>
+    <span>测试语料均为虚构 <i></i> <b id="model-name">qwen2.5:3b</b> · 本地推理</span>
+  </footer>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

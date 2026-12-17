@@ -1,0 +1,15 @@
+{
+  "label": "baseline",
+  "kb_id": "15fdc84b-c10d-4950-b6f4-4ce178255cc6",
+  "questions": 10,
+  "answerable_screen_correct": 0,
+  "refusal_screen_correct": 1,
+  "citation_screen_correct": 8,
+  "answer_accuracy_screen": 0.0,
+  "refusal_accuracy_screen": 0.5,
+  "citation_accuracy_screen": 1.0,
+  "all_complete": 10,
+  "all_errors": 0,
+  "average_elapsed_seconds": 7.15,
+  "note": "Screen counts require manual semantic review before using as final metrics; citation screen only checks required-document coverage."
+}

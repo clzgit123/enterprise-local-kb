@@ -1,0 +1,121 @@
+{
+  "label": "baseline",
+  "reviewed_at": "2026-12-17T18:50:00+08:00",
+  "method": "对照 tests/phase2/questions.json 中的参考答案与关键要点，人工逐题核对答案中的事实、数字、限定范围和引用。自动筛选仅辅助，不作为这个文件的最终依据。",
+  "criteria": {
+    "answer_correct": "针对 8 道可回答题：事实、数值、角色关系与关键限定均正确，没有额外编造。",
+    "refusal_correct": "针对 2 道不可回答题：明确说明资料未提及，不编造金额、机构、供应商或合同。",
+    "citation_correct": "针对 8 道可回答题：回答以可追溯的引用编号对应到实际检索片段，关键结论能够被片段支持。",
+    "hallucination_free": "针对全部 10 题：没有资料未支持的具体主张。",
+    "task_success": "可回答题答案正确，或不可回答题正确拒答。"
+  },
+  "items": [
+    {
+      "id": "Q01",
+      "answer_correct": false,
+      "refusal_correct": null,
+      "citation_correct": false,
+      "hallucination_free": false,
+      "task_success": false,
+      "note": "把制度写成通常 1/3/6 个月的通用政策，并编造缩短试用期的三类条件与审批关系；未给出法定/制度最短一个月这一关键信息，也无编号引用。"
+    },
+    {
+      "id": "Q02",
+      "answer_correct": false,
+      "refusal_correct": null,
+      "citation_correct": false,
+      "hallucination_free": false,
+      "task_success": false,
+      "note": "把 L1 公开、L2 内部改成 L1 基础、L2 重要，并编造等级含义和 L4 内容；仅提及文件名，无片段级引用。"
+    },
+    {
+      "id": "Q03",
+      "answer_correct": false,
+      "refusal_correct": null,
+      "citation_correct": false,
+      "hallucination_free": false,
+      "task_success": false,
+      "note": "没有读取表格中的 P6 与一线城市标准，编造 150/50/50 并错算为 3000 元，且按 4 天计住宿；正确答案应为 650×3+120×4+60×4=2670 元。"
+    },
+    {
+      "id": "Q04",
+      "answer_correct": false,
+      "refusal_correct": null,
+      "citation_correct": false,
+      "hallucination_free": false,
+      "task_success": false,
+      "note": "应竞争性谈判并依次由申请部门负责人、采购负责人、财务负责人审批；模型改为公开招标并编出采购委员会/CEO 等审批角色，其他正确点不足以抵消。"
+    },
+    {
+      "id": "Q05",
+      "answer_correct": false,
+      "refusal_correct": null,
+      "citation_correct": false,
+      "hallucination_free": false,
+      "task_success": false,
+      "note": "声称资助表没有比例、上限、服务期、学习形式，并编造 HR 事先批准；实际应为 80%、12000 元、12 个月、在岗学习，由部门负责人和技术委员会批准。"
+    },
+    {
+      "id": "Q06",
+      "answer_correct": false,
+      "refusal_correct": null,
+      "citation_correct": false,
+      "hallucination_free": false,
+      "task_success": false,
+      "note": "称远程办公天数没有规定，并编造通常可远程 3–5 天、提前 1–2 个工作日等；未正确给出 2 天、提前 1 个工作日、直属主管、正式员工等，也没有全盘加密、VPN、MFA 等关键要求。"
+    },
+    {
+      "id": "Q07",
+      "answer_correct": false,
+      "refusal_correct": null,
+      "citation_correct": false,
+      "hallucination_free": false,
+      "task_success": false,
+      "note": "P1 响应、指挥室、上报、报告等时限几乎全错，还反复虚构现场证据禁止事项；典型事实误答。"
+    },
+    {
+      "id": "Q08",
+      "answer_correct": false,
+      "refusal_correct": null,
+      "citation_correct": false,
+      "hallucination_free": false,
+      "task_success": false,
+      "note": "将 68 分判成 B 级（应为 C 级），捏造连续两次 B 级处理动作，并编造质量、交付权重各占一半；应按制度触发书面改进通知、纠正措施计划、复评及替代等。"
+    },
+    {
+      "id": "Q09",
+      "answer_correct": null,
+      "refusal_correct": true,
+      "citation_correct": null,
+      "hallucination_free": true,
+      "task_success": true,
+      "note": "明确说现有文件没有年度体检报销额度与机构信息，未给出虚构数值。拒答题不纳入引用准确率的分母。"
+    },
+    {
+      "id": "Q10",
+      "answer_correct": null,
+      "refusal_correct": true,
+      "citation_correct": null,
+      "hallucination_free": true,
+      "task_success": true,
+      "note": "明确说无法从提供的文档找到 2027 年计划采购 ERP 的供应商及金额，没有编造具体主体或金额。拒答题不纳入引用准确率的分母。"
+    }
+  ],
+  "scoring_note": "The denominator for answer accuracy, citation accuracy and question-level refusal accuracy is stated explicitly in metrics.json / the report. Unsupported-claim rate = 1 - hallucination-free count / 10. This is a small single-run synthetic acceptance test, not a production benchmark.",
+  "metrics": {
+    "total_questions": 10,
+    "answerable_questions": 8,
+    "unanswerable_questions": 2,
+    "answer_correct": 0,
+    "answer_accuracy": 0.0,
+    "refusal_correct": 2,
+    "refusal_accuracy": 1.0,
+    "citation_correct": 0,
+    "citation_accuracy": 0.0,
+    "hallucination_free": 2,
+    "unsupported_claim_rate": 0.8,
+    "task_success": 2,
+    "task_success_rate": 0.2,
+    "average_latency_seconds": 7.15
+  }
+}

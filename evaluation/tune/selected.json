@@ -1,0 +1,460 @@
+{
+  "label": "tune-role-and-scope",
+  "started_at": "2026-12-17T18:43:03+08:00",
+  "endpoint": "http://127.0.0.1:8090",
+  "questions": [
+    {
+      "id": "Q01",
+      "category": "常规事实查询",
+      "question": "新员工试用期一般多长？符合什么条件可以缩短、最短能缩短到多久，需要谁批准？",
+      "reference_answer": "试用期一般为三个月。试用期表现特别突出，经直属主管提出且人力资源负责人批准的，可以缩短试用期，最短为一个月；任何部门不得自行延长试用期。",
+      "answer": "新员工试用期一般为三个月[1]。符合以下条件可缩短：试用期表现特别突出、经直属主管提出且人力资源负责人批准的，可将试用期缩短，最短为一个月[1]。缩短试用期需经直属主管提出并由人力资源负责人批准[1]。",
+      "http_status": 200,
+      "wall_seconds": 25.984,
+      "complete": true,
+      "response": {
+        "answer": "新员工试用期一般为三个月[1]。符合以下条件可缩短：试用期表现特别突出、经直属主管提出且人力资源负责人批准的，可将试用期缩短，最短为一个月[1]。缩短试用期需经直属主管提出并由人力资源负责人批准[1]。",
+        "sources": [
+          {
+            "id": 1,
+            "title": "01_员工入职与考勤管理办法.txt",
+            "score": 1.0,
+            "excerpt": "星桥智造科技有限公司 员工入职与考勤管理办法 文件编号：HR-2026-01 版本：V2.1 生效日期：2026年1月1日 【虚构测试语料】星桥智造科技有限公司、本文件中的人名、证照、考核数据和规则均为课题测试而虚构，不对应任何真实主体或真实制度。 第一章 入职与试用期 第一条 本办法适用于星桥智造科技有限公司全体正式员工。实习生、劳务派遣人员和外部顾问的日常考勤参照执行，但不适用本办法中的年假条款。 第二条 新员工应在报到当日向人力资源部提交任职资格材料，并在入职后10个工…"
+          }
+        ],
+        "cited_numbers": [
+          1
+        ],
+        "invalid_citation_numbers": [],
+        "elapsed_ms": 25979,
+        "retrieval_ms": 5109,
+        "generation_ms": 20869,
+        "retrieved": 1,
+        "model": "qwen3:4b",
+        "grounded_refusal": false,
+        "warnings": [],
+        "question": "新员工试用期一般多长？符合什么条件可以缩短、最短能缩短到多久，需要谁批准？"
+      },
+      "errors": [],
+      "auto_screen": {
+        "answerable": true,
+        "rubric": {
+          "matched_groups": 5,
+          "total_groups": 5,
+          "groups": [
+            {
+              "expected_any": [
+                "三个月",
+                "3个月",
+                "3 个月"
+              ],
+              "matches": [
+                "三个月"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "表现特别突出",
+                "表现突出",
+                "特别突出",
+                "表现优异",
+                "表现优秀"
+              ],
+              "matches": [
+                "表现特别突出",
+                "特别突出"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "直属主管",
+                "直接主管"
+              ],
+              "matches": [
+                "直属主管"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "人力资源负责人",
+                "人力资源部负责人",
+                "HR负责人",
+                "HR 负责人"
+              ],
+              "matches": [
+                "人力资源负责人"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "一个月",
+                "1个月",
+                "1 个月"
+              ],
+              "matches": [
+                "一个月"
+              ],
+              "matched": true
+            }
+          ]
+        },
+        "cited_numbers_raw": [
+          1
+        ],
+        "invalid_citation_numbers": [],
+        "source_titles": [
+          "01_员工入职与考勤管理办法.txt"
+        ],
+        "expected_documents": [
+          "01_员工入职与考勤管理办法.txt"
+        ],
+        "missing_expected_documents": [],
+        "unexpected_source_titles": [],
+        "required_documents_present": true,
+        "refusal_phrase_detected": false,
+        "thinking_leak_suspected": false,
+        "answer_screen_correct": true,
+        "refusal_screen_correct": null,
+        "citation_screen_correct": true,
+        "api_warnings": [],
+        "api_grounded_refusal": false
+      }
+    },
+    {
+      "id": "Q06",
+      "category": "跨段落归纳",
+      "question": "研发中心一名已转正员工希望每周申请 2 天远程办公。结合入职考勤办法和信息安全规范，他每周最多可以远程几天，需要提前多久取得谁的批准？使用设备和接入公司系统时还必须满足哪些安全要求？",
+      "reference_answer": "研发中心正式员工每周最多可申请 2 天远程办公，须提前至少 1 个工作日取得直属主管批准，试用期员工不适用。远程办公必须使用公司统一配发并启用全盘加密的终端，通过公司 VPN 和多因素认证（MFA）接入；不得使用未登记的私人电脑、公共电脑或公共无线网络直接接入生产系统，并须遵守 L3/L4 数据不得存入个人网盘等规定。",
+      "answer": "研发中心已转正员工每周最多可以远程办公2天[1]。需提前至少1个工作日取得直属主管的批准[1]。使用设备和接入公司系统时必须满足以下安全要求：  \n1. 必须使用公司统一配发并启用全盘加密的终端、公司VPN和多因素认证（MFA）[2]；  \n2. 禁止使用未登记的私人电脑、公共电脑或公共无线网络直接接入生产系统[2]；  \n3. 终端需开启自动更新，离开座位时须锁定屏幕，自动锁屏等待时间不得超过5分钟，严禁安装来源不明的软件或关闭公司终端管理代理[3]。",
+      "http_status": 200,
+      "wall_seconds": 45.715,
+      "complete": true,
+      "response": {
+        "answer": "研发中心已转正员工每周最多可以远程办公2天[1]。需提前至少1个工作日取得直属主管的批准[1]。使用设备和接入公司系统时必须满足以下安全要求：  \n1. 必须使用公司统一配发并启用全盘加密的终端、公司VPN和多因素认证（MFA）[2]；  \n2. 禁止使用未登记的私人电脑、公共电脑或公共无线网络直接接入生产系统[2]；  \n3. 终端需开启自动更新，离开座位时须锁定屏幕，自动锁屏等待时间不得超过5分钟，严禁安装来源不明的软件或关闭公司终端管理代理[3]。",
+        "sources": [
+          {
+            "id": 1,
+            "title": "01_员工入职与考勤管理办法.txt",
+            "score": 1.0,
+            "excerpt": "星桥智造科技有限公司 员工入职与考勤管理办法 文件编号：HR-2026-01 版本：V2.1 生效日期：2026年1月1日 【虚构测试语料】星桥智造科技有限公司、本文件中的人名、证照、考核数据和规则均为课题测试而虚构，不对应任何真实主体或真实制度。 第一章 入职与试用期 第一条 本办法适用于星桥智造科技有限公司全体正式员工。实习生、劳务派遣人员和外部顾问的日常考勤参照执行，但不适用本办法中的年假条款。 第二条 新员工应在报到当日向人力资源部提交任职资格材料，并在入职后10个工…"
+          },
+          {
+            "id": 2,
+            "title": "02_信息安全与数据分级规范.md",
+            "score": 0.9531,
+            "excerpt": "### 3.3 服务账号与密钥 服务账号由系统责任人负责登记和保管，其口令或访问密钥至少每90个自然日轮换一次；确认或合理怀疑发生泄露时，应在4小时内完成应急轮换并保留操作记录。本条与《信息设备与账号运维手册》配套执行。 ## 4. 远程办公与终端安全 ### 4.1 远程接入 远程办公或居家接入公司系统，必须同时使用公司统一配发并启用全盘加密的终端、公司VPN和多因素认证（MFA）。禁止使用未登记的私人电脑、公共电脑或公共无线网络直接接入生产系统。 ### 4.2 移动介质…"
+          },
+          {
+            "id": 3,
+            "title": "03_信息设备与账号运维手册.docx",
+            "score": 0.9301,
+            "excerpt": "公司终端按岗位需要分为三类。设备均须启用全盘加密和屏幕锁定，安装公司统一终端管理系统。 | **设备类别** | **适用岗位** | **内存** | **本地存储** | **其他关键配置** | | --- | --- | --- | --- | --- | | **标准办公配置** | 行政、人力、财务等一般办公岗位 | 16 GB | 512 GB SSD | 14英寸屏幕 | | **研发开发配置** | 软件、测试、数据与算法岗位 | 32 GB | 1 TB…"
+          }
+        ],
+        "cited_numbers": [
+          1,
+          2,
+          3
+        ],
+        "invalid_citation_numbers": [],
+        "elapsed_ms": 45703,
+        "retrieval_ms": 4700,
+        "generation_ms": 41002,
+        "retrieved": 3,
+        "model": "qwen3:4b",
+        "grounded_refusal": false,
+        "warnings": [],
+        "question": "研发中心一名已转正员工希望每周申请 2 天远程办公。结合入职考勤办法和信息安全规范，他每周最多可以远程几天，需要提前多久取得谁的批准？使用设备和接入公司系统时还必须满足哪些安全要求？"
+      },
+      "errors": [],
+      "auto_screen": {
+        "answerable": true,
+        "rubric": {
+          "matched_groups": 6,
+          "total_groups": 6,
+          "groups": [
+            {
+              "expected_any": [
+                "2天",
+                "两天",
+                "2 天"
+              ],
+              "matches": [
+                "2天"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "1个工作日",
+                "一个工作日",
+                "1 个工作日"
+              ],
+              "matches": [
+                "1个工作日"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "直属主管",
+                "直接主管"
+              ],
+              "matches": [
+                "直属主管"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "全盘加密",
+                "加密终端",
+                "加密的终端",
+                "加密的电脑",
+                "加密笔记本"
+              ],
+              "matches": [
+                "全盘加密",
+                "加密的终端"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "VPN"
+              ],
+              "matches": [
+                "VPN"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "多因素认证",
+                "MFA",
+                "双因素",
+                "双重认证"
+              ],
+              "matches": [
+                "多因素认证",
+                "MFA"
+              ],
+              "matched": true
+            }
+          ]
+        },
+        "cited_numbers_raw": [
+          1,
+          2,
+          3
+        ],
+        "invalid_citation_numbers": [],
+        "source_titles": [
+          "01_员工入职与考勤管理办法.txt",
+          "02_信息安全与数据分级规范.md",
+          "03_信息设备与账号运维手册.docx"
+        ],
+        "expected_documents": [
+          "01_员工入职与考勤管理办法.txt",
+          "02_信息安全与数据分级规范.md"
+        ],
+        "missing_expected_documents": [],
+        "unexpected_source_titles": [
+          "03_信息设备与账号运维手册.docx"
+        ],
+        "required_documents_present": true,
+        "refusal_phrase_detected": false,
+        "thinking_leak_suspected": false,
+        "answer_screen_correct": true,
+        "refusal_screen_correct": null,
+        "citation_screen_correct": true,
+        "api_warnings": [],
+        "api_grounded_refusal": false
+      }
+    },
+    {
+      "id": "Q08",
+      "category": "跨段落归纳",
+      "question": "某供应商某一季度绩效综合得分为 68 分，下一季度再次获得 68 分。按照供应商管理规范，该供应商每个季度应如何分级？连续两次 C 级会触发哪些管理动作？质量、交付两项指标各占多少分？",
+      "reference_answer": "68 分落在 C 级（60 分含至 79 分），评价为“需改进”。质量占 40 分，交付占 30 分。首次评为 C 级，采购部应在 5 个工作日内发出书面改进通知，供应商须在 10 个工作日内提交纠正措施计划，并在下一季度复评。连续两个季度评为 C 级，应暂停新增订单并列入淘汰名单；采购部牵头在 30 个工作日内完成替代方案评估。",
+      "answer": "某供应商某一季度绩效综合得分为68分，属于C级（60-79分）[1]；下一季度再次获得68分，仍为C级[1]。连续两次C级触发的管理动作包括：暂停新增订单并列入淘汰名单[1]。质量、交付两项指标分值分别为40分[1]和30分[1]。  \n首次评为C级时，采购部应在5个工作日内发出书面改进通知，供应商须在10个工作日内提交纠正措施计划[1]；连续两个季度评为C级后，采购部需在30个工作日内完成替代方案评估，涉及核心物资的应同步制定过渡库存计划[1]。",
+      "http_status": 200,
+      "wall_seconds": 53.61,
+      "complete": true,
+      "response": {
+        "answer": "某供应商某一季度绩效综合得分为68分，属于C级（60-79分）[1]；下一季度再次获得68分，仍为C级[1]。连续两次C级触发的管理动作包括：暂停新增订单并列入淘汰名单[1]。质量、交付两项指标分值分别为40分[1]和30分[1]。  \n首次评为C级时，采购部应在5个工作日内发出书面改进通知，供应商须在10个工作日内提交纠正措施计划[1]；连续两个季度评为C级后，采购部需在30个工作日内完成替代方案评估，涉及核心物资的应同步制定过渡库存计划[1]。",
+        "sources": [
+          {
+            "id": 1,
+            "title": "04_供应商准入与采购管理规范.pdf",
+            "score": 1.0,
+            "excerpt": "星桥智造科技有限公司 供应商准入与采购管理规范 文件编号：PUR-2026-02 ｜ 版本：V3.1 ｜ 生效日期：2026-03-01 【虚构测试语料】本文件中的机构、人名、供应商、金额与规则均为企业知识库课题测试而虚构，不对应任何真 实主体、真实采购项目或真实制度。 第一章 总则 1.1 目的与适用范围 为规范星桥智造科技有限公司供应商准入、采购申请、采购方式选择、合同验收与供应商绩效管理，控制采 购质量、交付、成本与廉洁风险，制定本规范。本规范适用于公司及各部门使用公司…"
+          }
+        ],
+        "cited_numbers": [
+          1
+        ],
+        "invalid_citation_numbers": [],
+        "elapsed_ms": 53596,
+        "retrieval_ms": 4763,
+        "generation_ms": 48832,
+        "retrieved": 1,
+        "model": "qwen3:4b",
+        "grounded_refusal": false,
+        "warnings": [],
+        "question": "某供应商某一季度绩效综合得分为 68 分，下一季度再次获得 68 分。按照供应商管理规范，该供应商每个季度应如何分级？连续两次 C 级会触发哪些管理动作？质量、交付两项指标各占多少分？"
+      },
+      "errors": [],
+      "auto_screen": {
+        "answerable": true,
+        "rubric": {
+          "matched_groups": 9,
+          "total_groups": 9,
+          "groups": [
+            {
+              "expected_any": [
+                "C级",
+                "C 级",
+                "C（",
+                "C("
+              ],
+              "matches": [
+                "C级"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "40分",
+                "40 分",
+                "质量40",
+                "质量 40"
+              ],
+              "matches": [
+                "40分"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "30分",
+                "30 分",
+                "交付30",
+                "交付 30"
+              ],
+              "matches": [
+                "30分"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "改进通知",
+                "书面通知"
+              ],
+              "matches": [
+                "改进通知"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "5个工作日",
+                "5 个工作日",
+                "五个工作日"
+              ],
+              "matches": [
+                "5个工作日"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "纠正措施",
+                "整改计划",
+                "改进计划",
+                "纠正计划"
+              ],
+              "matches": [
+                "纠正措施"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "10个工作日",
+                "10 个工作日",
+                "十个工作日"
+              ],
+              "matches": [
+                "10个工作日"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "暂停新增订单",
+                "暂停新增",
+                "暂停新订单"
+              ],
+              "matches": [
+                "暂停新增订单",
+                "暂停新增"
+              ],
+              "matched": true
+            },
+            {
+              "expected_any": [
+                "淘汰"
+              ],
+              "matches": [
+                "淘汰"
+              ],
+              "matched": true
+            }
+          ]
+        },
+        "cited_numbers_raw": [
+          1
+        ],
+        "invalid_citation_numbers": [],
+        "source_titles": [
+          "04_供应商准入与采购管理规范.pdf"
+        ],
+        "expected_documents": [
+          "04_供应商准入与采购管理规范.pdf"
+        ],
+        "missing_expected_documents": [],
+        "unexpected_source_titles": [],
+        "required_documents_present": true,
+        "refusal_phrase_detected": false,
+        "thinking_leak_suspected": false,
+        "answer_screen_correct": true,
+        "refusal_screen_correct": null,
+        "citation_screen_correct": true,
+        "api_warnings": [],
+        "api_grounded_refusal": false
+      }
+    }
+  ],
+  "summary_screen": {
+    "label": "tune-role-and-scope",
+    "questions": 3,
+    "answerable_questions": 3,
+    "unanswerable_questions": 0,
+    "all_complete": true,
+    "answerable_screen_correct": 3,
+    "refusal_screen_correct": 0,
+    "citation_screen_correct": 3,
+    "answer_accuracy_screen": 1.0,
+    "refusal_accuracy_screen": null,
+    "citation_accuracy_screen": 1.0,
+    "average_wall_seconds": 41.77,
+    "note": "Automated screen based on expected key-point groups and API source references. The citation denominator is the 8 answerable questions per the scoring rules; refusals are checked separately for fabricated citations. Requires manual semantic review before final use; unexpected source titles are recorded rather than automatically failed."
+  },
+  "updated_at": "2026-12-17T18:45:08+08:00"
+}

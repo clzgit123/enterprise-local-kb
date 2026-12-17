@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "test_type": "小型虚构制度问答验收（单机、单轮、单人语义复核）",
+  "reviewed_at": "2026-12-17T19:05:00+08:00",
+  "formulas": {
+    "answer_accuracy": "answer_correct / answerable_questions (8)",
+    "refusal_accuracy": "refusal_correct / unanswerable_questions (2)",
+    "citation_accuracy": "citation_correct / answerable_questions (8)",
+    "unsupported_claim_rate": "1 - hallucination_free / total_questions (10)",
+    "task_success_rate": "task_success / total_questions (10)",
+    "average_latency_seconds": "mean(wall_seconds of 10 HTTP /api/ask requests)"
+  },
+  "baseline": {
+    "total_questions": 10,
+    "answerable_questions": 8,
+    "unanswerable_questions": 2,
+    "answer_correct": 0,
+    "answer_accuracy": 0.0,
+    "refusal_correct": 2,
+    "refusal_accuracy": 1.0,
+    "citation_correct": 0,
+    "citation_accuracy": 0.0,
+    "hallucination_free": 2,
+    "unsupported_claim_rate": 0.8,
+    "task_success": 2,
+    "task_success_rate": 0.2,
+    "average_latency_seconds": 7.15
+  },
+  "final": {
+    "total_questions": 10,
+    "answerable_questions": 8,
+    "unanswerable_questions": 2,
+    "answer_correct": 8,
+    "answer_accuracy": 1.0,
+    "refusal_correct": 2,
+    "refusal_accuracy": 1.0,
+    "citation_correct": 8,
+    "citation_accuracy": 1.0,
+    "hallucination_free": 10,
+    "unsupported_claim_rate": 0.0,
+    "task_success": 10,
+    "task_success_rate": 1.0,
+    "average_latency_seconds": 37.652
+  },
+  "absolute_delta_percentage_points": {
+    "answer_accuracy": 100.0,
+    "refusal_accuracy": 0.0,
+    "citation_accuracy": 100.0,
+    "unsupported_claim_rate": 80.0,
+    "task_success_rate": 80.0
+  },
+  "latency_change_seconds": 30.502,
+  "latency_change_percent": 426.6,
+  "final_per_question_wall_seconds": {
+    "Q01": 24.551,
+    "Q02": 34.259,
+    "Q03": 44.443,
+    "Q04": 38.33,
+    "Q05": 27.507,
+    "Q06": 43.621,
+    "Q07": 62.909,
+    "Q08": 49.422,
+    "Q09": 21.606,
+    "Q10": 29.868
+  },
+  "final_model_used": {
+    "Q01": "qwen3:4b",
+    "Q02": "qwen3:4b",
+    "Q03": "qwen3:4b",
+    "Q04": "qwen3:4b",
+    "Q05": "qwen3:4b",
+    "Q06": "qwen3:4b",
+    "Q07": "qwen3:4b",
+    "Q08": "qwen3:4b",
+    "Q09": "qwen3:4b",
+    "Q10": "qwen3:4b"
+  },
+  "final_fallback_used": {
+    "Q01": false,
+    "Q02": false,
+    "Q03": false,
+    "Q04": false,
+    "Q05": false,
+    "Q06": false,
+    "Q07": false,
+    "Q08": false,
+    "Q09": false,
+    "Q10": false
+  },
+  "evidence": {
+    "questions": "tests/phase2/questions.json",
+    "baseline_manual": "evaluation/manual-review-baseline.json",
+    "baseline_raw": "evaluation/baseline/results.json",
+    "final_manual": "evaluation/manual-review-final.json",
+    "final_raw": "evaluation/retest/results.json"
+  },
+  "limitations": [
+    "n=10 synthetic questions; one run; one reviewer",
+    "No production load, concurrency, HA, backup-restore, SSO, or real sensitive-data test"
+  ]
+}
